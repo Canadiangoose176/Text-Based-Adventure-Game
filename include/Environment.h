@@ -10,8 +10,8 @@
 
 
 class Environment {
-private:
-    // Private attributes
+protected:
+    // protected attributes
     std::string description;
     std::string exploreDescription;
     std::vector<Action*> actions;

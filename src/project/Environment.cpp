@@ -1,8 +1,10 @@
 #include "Character.h"
 #include "Item.h"
-#include "Action.h
+#include "Action.h"
+#include <iostream>
+#include <algorithm>
 
-Environment::~Environment() {//destructo
+Environment::~Environment() {//destructor
     for (auto action : actions) {
         delete action;
     }
@@ -10,12 +12,12 @@ Environment::~Environment() {//destructo
 
 std::string Environment::getDescription() const {
     return description;
-
 }
 
 std::vector<Action*> Environment::getActions() const {
     return actions;
 }
+
 void Environment::addAction(Action* a) {
     actions.push_back(a);
 }
@@ -27,12 +29,12 @@ void Environment::removeAction(Action* a) {
     }
 }
 void Environment::describe() const{
-    std:: cout << description << std:: endl;
+    std::cout << description << std:: endl;
 }
 
 void Environment::writeActions() const { //list availble actions in the environment
     for (const auto& action : actions) {
-        std:: cout<< action->getDescription() << std:: endl;
+        std:: cout << action->getDescription() << std:: endl;
 
     }
 }

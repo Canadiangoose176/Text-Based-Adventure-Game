@@ -9,7 +9,7 @@
 
 
 class NPC : public Character {
-    private:
+private:
     // Private attributes
     std::string message;
     std::string description;

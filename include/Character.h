@@ -4,8 +4,8 @@
 #include "Environment.h"
 
 class Character {
-private:
-    // Private attributes
+protected:
+    // protected attributes
     Environment* environment;
 public:
     // Abstract Class -- No Constructor
