@@ -10,7 +10,7 @@ class ViewInventory : public Action {
 
         void perform() override;  //perform the action (overrride)
 
-        bool canPerform() const override; // needed?
+        bool canPerform() const override;
 
 };
 
