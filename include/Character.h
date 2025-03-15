@@ -8,10 +8,10 @@ private:
     // Private attributes
     Environment* environment;
 public:
-    // Constructor
-    Character(Environment* environment);
+    // Abstract Class -- No Constructor
     // Member functions
-    Environment* getEnvironment();
+    void setEnvironment(Environment*);
+    Environment* getEnvironment() const;
 };
 
 #endif

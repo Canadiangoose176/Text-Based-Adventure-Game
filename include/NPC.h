@@ -2,27 +2,34 @@
 #define NPC_H
 
 #include "Character.h"
-#include <string>
+#include "Item.h"
+#include "Environment.h"
+
+#include <vector>
+
 
 class NPC : public Character {
-
     private:
-        std::string message;
-        std::string description;
-        bool friendly;
-    public:
-        
-        NPC(Environment* environment,
-        const std:: string& msg,
-        const std:: string& description,
-        bool isFriendly); // constructor
-    
-        ~NPC();
-        
-        std::string getMessage() const;
-        std::string getDescription() const;
+    // Private attributes
+    std::string message;
+    std::string description;
+    bool friendly;
+public:
+    // Constructors
+    NPC();
+    NPC(Environment* environment);
+    NPC(Environment* environment,
+           std::string message,
+           std::string description,
+           bool friendly);
+    // Member functions
+    void setMessage(std::string message);
+    std::string getMessage() const;
+    void setDescription(std::string desc);
+    std::string getDescription() const;
+    void setFriendly(bool friendly);
+    bool getFriendly() const;
 
-        bool getFriendly() const;
 };
 
 #endif

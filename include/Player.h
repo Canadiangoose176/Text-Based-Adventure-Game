@@ -7,19 +7,22 @@
 #include <vector>
 
 class Player : public Character {
-    private:
-        std::vector<Item> inventory; //inventory of items
-        int health;
-
-    public:
-        Player(Environment* environment, int initialHP);
-        
-        ~Player();
-
-        void addItem(const Item& item);
-        void removeItem(const Item& item);
-        int getHealth() const; //getter for health
-        void setHealth(int newHP); // setter for HP
+private:
+    std::vector<Item> inventory; //inventory of items
+    int health;
+public:
+    // Constructors
+    Player();
+    Player(Environment* environment);
+    Player(Environment* environment, int initalHP);
+    Player(Environment* environment, std::vector<Item> inventory, int initalHP);
+    // Member functions
+    void addItem(const Item& item);
+    void removeItem(const Item& item);
+    std::vector<Item> getInventory() const;
+    void setInventory(std::vector<Item>);
+    int getHealth() const; //getter for health
+    void setHealth(int newHP); // setter for HP
 };
 
 #endif

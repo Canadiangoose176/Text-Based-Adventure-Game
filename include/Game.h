@@ -14,7 +14,7 @@ public:
     // Constructors
     Game();
     Game(Player* player, 
-        std::vector<Environment*> environment, 
+        std::vector<Environment*> environments, 
         std::vector<NPC*> npcs);
     // Destructor
     ~Game();
@@ -25,7 +25,7 @@ public:
 
     // Public attributes
     Player* player;
-    std::vector<Environment*> environment;
+    std::vector<Environment*> environments;
     std::vector<NPC*> npcs;
 };
 
