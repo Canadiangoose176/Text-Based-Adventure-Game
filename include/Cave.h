@@ -17,6 +17,7 @@ public:
     Cave(std::string description);
     Cave(std::string description, Item item);
     Cave(std::string description, Item item, NPC* npc);
+    Cave(std::string description, NPC* npc);
     // Destructor
     ~Cave();
     // Member functions
@@ -25,3 +26,4 @@ public:
 };
 
 #endif
+
