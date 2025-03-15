@@ -1,4 +1,6 @@
 #include "Character.h"
+#include "Item.h"
+#include "Action.h
 
 Environment::~Environment() {//destructo
     for (auto action : actions) {
@@ -6,10 +8,31 @@ Environment::~Environment() {//destructo
     }
 }
 
-void Character:: setEnvironment(Environment* env){
-    environment = env;
+std::string Environment::getDescription() const {
+    return description;
+
 }
 
-Environment* Character::getEnvironment() const{ //get the current environment
-    return environment;
+std::vector<Action*> Environment::getActions() const {
+    return actions;
+}
+void Environment::addAction(Action* a) {
+    actions.push_back(a);
+}
+
+void Environment::removeAction(Action* a) { 
+    auto i = std::find(actions.begin(), actions.end(), a); //using find()
+    if (i != actions.end()){
+        actions.erase(i);
+    }
+}
+void Environment::describe() const{
+    std:: cout << description << std:: endl;
+}
+
+void Environment::writeActions() const { //list availble actions in the environment
+    for (const auto& action : actions) {
+        std:: cout<< action->getDescription() << std:: endl;
+
+    }
 }
