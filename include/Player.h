@@ -2,13 +2,15 @@
 #define PLAYER_H
 
 #include "Item.h"
-#include "Character.h"
+#include "Environment.h"
 
 #include <vector>
 
-class Player : public Character {
+
+class Player {
 private:
     std::vector<Item> inventory; //inventory of items
+    Environment* environment;
     int health;
 public:
     // Constructors
@@ -23,6 +25,8 @@ public:
     void setInventory(std::vector<Item>);
     int getHealth() const; //getter for health
     void setHealth(int newHP); // setter for HP
+    void setEnvironment(Environment*);
+    Environment* getEnvironment() const;
 };
 
 #endif

@@ -1,14 +1,13 @@
 #ifndef NPC_H
 #define NPC_H
 
-#include "Character.h"
 #include "Item.h"
 #include "Environment.h"
 
 #include <vector>
 
 
-class NPC : public Character {
+class NPC {
 private:
     // Private attributes
     std::string message;
@@ -17,9 +16,7 @@ private:
 public:
     // Constructors
     NPC();
-    NPC(Environment* environment);
-    NPC(Environment* environment,
-           std::string message,
+    NPC(std::string message,
            std::string description,
            bool friendly);
     // Member functions

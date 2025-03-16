@@ -1,20 +1,22 @@
 #include "Player.h"
 #include "Item.h"
-#include "Environment"
+#include "Environment.h"
 
-Player::Player() : Character(), health(100) {} //Health adjustable
+#include <algorithm>
 
-Player::Player(Environment* environment): Character(), health(100) {
+Player::Player() : health(10) {} //Health adjustable
+
+Player::Player(Environment* environment): health(100) {
     setEnvironment(environment);
 
 }
 
-Player::Player(Environment* environment, int initalHP): Character(), health(initalHP){
+Player::Player(Environment* environment, int initalHP): health(initalHP){
     setEnvironment(environment);
 }
 
 Player::Player(Environment* environment, std::vector<Item> inventory, int initialHP)
-    :Character(), inventory(inventory), health(initalHP){
+    : inventory(inventory), health(initialHP){
         setEnvironment(environment);
     }
     
@@ -24,7 +26,7 @@ void Player:: addItem(const Item& item) {
 //remove item
 void Player::removeItem(const Item& item){
     auto i = std::find(inventory.begin(),inventory.end(), item);
-    it ( i != inventory.end()){
+    if( i != inventory.end()){
         inventory.erase(i);
     }
 }
@@ -41,6 +43,6 @@ int Player::getHealth() const {
     return health;
 }
 
-void Player::setHealth(INT newHP){
+void Player::setHealth(int newHP){
     health = newHP;
 }

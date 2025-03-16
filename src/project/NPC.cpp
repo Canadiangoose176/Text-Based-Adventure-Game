@@ -1,15 +1,9 @@
 #include "NPC.h"
 
-NPC::NPC() : Character(), message(""),description(""), friendly(true) {} 
+NPC::NPC() : message(""),description(""), friendly(true) {} 
 
-NPC::NPC(Environment* environment) : Character(), message(""), description(""), friendly(true) {
-    setEnvironment(environment);
-}
-
-NPC::NPC(Environment* environment, std::string message, std::string description, bool friendly)
-    : Character(), message(message),description(description), friendly(friendly) {
-        setEnvironment(environment);
-    }
+NPC::NPC(std::string message, std::string description, bool friendly)
+    : message(message),description(description), friendly(friendly) {}
 
 void NPC::setMessage(std::string msg) {
         message = msg;

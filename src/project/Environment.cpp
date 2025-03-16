@@ -1,4 +1,4 @@
-#include "Character.h"
+#include "NPC.h"
 #include "Item.h"
 #include "Action.h"
 #include <iostream>
