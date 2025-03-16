@@ -4,6 +4,19 @@
 #include <iostream>
 #include <algorithm>
 
+Environment::Environment() : description("") {} //default constructor
+
+Environment::Environment(std::string description,
+                         std::string exploreDescription,
+                         std::vector<Action*> actions,
+                         Item item,
+                         NPC* npc)
+    : description(description),
+      exploreDescription(exploreDescription),
+      actions(actions),
+      containedItem(item),
+      containedNPC(npc) {}
+
 Environment::~Environment() {//destructor
     for (auto action : actions) {
         delete action;

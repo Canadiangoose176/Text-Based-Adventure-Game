@@ -1,9 +1,9 @@
 #ifndef ENVIRONMENT_H
 #define ENVIRONMENT_H
 
-#include "Action.h"
+class Action;
 #include "Item.h"
-#include "NPC.h"
+class NPC;
 
 #include <string>
 #include <vector>
@@ -17,6 +17,12 @@ protected:
     std::vector<Action*> actions;
 
 public:
+    Environment();
+    Environment(std::string description,
+                std::string exploreDescription,
+                std::vector<Action*> actions,
+                Item item,
+                NPC* npc);
     // Destructor
     virtual ~Environment();
     

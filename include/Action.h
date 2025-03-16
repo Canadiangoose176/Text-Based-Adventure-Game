@@ -10,8 +10,8 @@ protected:
     Player* player;
 
 public:
-    // constructor not needed -- abstract class
-    //Action(const std:: string& desc, Player* p);
+    Action();
+    Action(const std:: string& desc, Player* p);
 
     virtual ~Action();// virtual destructor
     std::string getDescription() const; //getter for description

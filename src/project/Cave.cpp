@@ -2,17 +2,17 @@
 
 Cave::Cave () : Environment() {}
 
-Cave::Cave(std::string description) : Environment() {
+Cave::Cave(std::string description) {
     this->description = description;
 }
 
-Cave::Cave(std::string description, Item item) : Environment() {
+Cave::Cave(std::string description, Item item) {
     
     this->description = description;
     containedItem = item;
 }
 
-Cave::Cave(std::string description, Item item, NPC* npc) : Environment() {
+Cave::Cave(std::string description, Item item, NPC* npc) {
     
     this->description = description;
     containedItem = item;

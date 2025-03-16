@@ -8,6 +8,7 @@ class Item {
         std:: string description;
 
     public:
+        Item();
         Item(const std:: string& description); //constructor
 
         virtual ~Item();
