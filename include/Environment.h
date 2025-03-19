@@ -15,6 +15,8 @@ protected:
     std::string description;
     std::string exploreDescription;
     std::vector<Action*> actions;
+    Item containedItem; //need to use getters & setters
+    NPC* containedNPC; //need to use getters & setters
 
 public:
     Environment();
@@ -38,9 +40,12 @@ public:
     void describe() const;
     void writeActions() const;
     
-    // Public attributes
-    Item containedItem;
-    NPC* containedNPC;
+    Item getContainedItem() const { return containedItem; } // Item getter / setter
+    void setContainedItem(Item item) { containedItem = item; }
+
+    NPC getContainedNPC() const { return containedNPC; } // NPC getter/setter
+    void setContainedNPC(NPC* npc) { containedNPC = npc;}
+    
 };
 
 #endif
