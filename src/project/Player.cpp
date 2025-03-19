@@ -2,41 +2,24 @@
 #include "Item.h"
 #include "Environment.h"
 
-#include <algorithm>
 
-Player::Player() : health(10) {} //Health adjustable
+Player::Player() : health(10), environment(nullptr) {} // default constructor. Default hp: 10
 
-Player::Player(Environment* environment): health(100) {
-    setEnvironment(environment);
+Player::Player(Environment* environment): // single argument constructor
+    health(10), 
+    environment(environment) {}
 
-}
+Player::Player(Environment* environment, int initalHP) : // initialize a Player w specific Environment and health
+    health(initalHP), 
+    environment(environment); {}
 
-Player::Player(Environment* environment, int initalHP): health(initalHP){
-    setEnvironment(environment);
-}
-
-Player::Player(Environment* environment, std::vector<Item> inventory, int initialHP)
-    : inventory(inventory), health(initialHP){
-        setEnvironment(environment);
-    }
     
-void Player:: addItem(const Item& item) {
-    inventory.push_back(item);
-}
-//remove item
-void Player::removeItem(const Item& item){
-    auto i = std::find(inventory.begin(),inventory.end(), item);
-    if( i != inventory.end()){
-        inventory.erase(i);
-    }
+Inventory& Player:: getInventory() { //access the inventory (non-const version)
+    return inventory;
 }
 
-std::vector<Item> Player::getInventory() const{ //get inventory
-    //cout to displayinventory
-}
-
-void Player::setInventory(std::vector<Item> newInventory){ //set inventoryu
-    //inventory = newInventory;
+const Inventory& Player::getInventory() const { // access inventory (const version)
+    return inventory;
 }
 
 int Player::getHealth() const {
@@ -45,4 +28,12 @@ int Player::getHealth() const {
 
 void Player::setHealth(int newHP){
     health = newHP;
+}
+
+void Player::setEnvironment(Environment* environment) { // envronment setter
+    this->environment = environment;
+}
+
+Environment* Player::getEnvironment() const { //environment getter
+    return environment;
 }
