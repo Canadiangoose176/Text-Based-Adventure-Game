@@ -9,7 +9,7 @@
 
 class Player {
 private:
-    std::vector<Item> inventory; //inventory of items
+    Inventory inventory; //Player's inventory
     Environment* environment;
     int health;
 public:
@@ -23,8 +23,8 @@ public:
     void addItem(const Item& item);
     void removeItem(const Item& item);
     
-    std::vector<Item> getInventory() const;
-    void setInventory(std::vector<Item>);
+    Inventory& getInventory(); // return a reference to the inventory
+    const Inventory& getInventory() const: // const version 
     
     int getHealth() const; //getter for health
     void setHealth(int newHP); // setter for HP
