@@ -9,8 +9,8 @@ class GrabItem : public Action {
         Item* item; //ptr to the item to grab
     
     public:
-        GrabItem(Player* p. Item* item);//construct
-
+        GrabItem(Player* p, Item* item); // constructor
+        ~GrabItem() override; //destructor
         void perform() override;
         bool canPerform() const override;
 };

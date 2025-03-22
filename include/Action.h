@@ -11,7 +11,7 @@ protected:
 
 public:
     Action();
-    Action(const std:: string& desc, Player* p);
+    Action(const std::string& desc, Player* p);
 
     virtual ~Action();// virtual destructor
     virtual std::string getDescription() const; //getter for description
