@@ -1,4 +1,5 @@
 #include "GrabItem.h"
+#include "Player.h"
 
 GrabItem::GrabItem(Player* p, Item* item)
  : Action("Grab an item", p), item(item) {}

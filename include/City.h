@@ -1,9 +1,7 @@
 #ifndef CITY_H
 #define CITY_H
 
-#include "Action.h"
-#include "Item.h"
-#include "NPC.h"
+#include "Environment.h"
 
 #include <string>
 #include <vector>

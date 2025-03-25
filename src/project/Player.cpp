@@ -3,15 +3,15 @@
 #include "Environment.h"
 
 
-Player::Player() : health(10), environment(nullptr) {} // default constructor. Default hp: 10
+Player::Player() : environment(nullptr), health(10)  {} // default constructor. Default hp: 10
 
-Player::Player(Environment* environment): // single argument constructor
-    health(10), 
-    environment(environment) {}
+Player::Player(Environment* environment):
+    environment(environment),
+    health(10) {}
 
-Player::Player(Environment* environment, int initalHP) : // initialize a Player w specific Environment and health
-    health(initalHP), 
-    environment(environment); {}
+Player::Player(Environment* environment, int initialHP):
+    environment(environment),
+    health(initialHP) {}
 
     
 Inventory& Player:: getInventory() { //access the inventory (non-const version)

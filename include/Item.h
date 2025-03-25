@@ -5,15 +5,15 @@
 
 class Item {
     protected:
-        std:: string description;
+        std::string description;
 
     public:
         Item();
         Item(const std:: string& description); //constructor
 
+        std::string getDescription() const; //getter for description
         virtual ~Item();
-        
-        virtual void use();
+        virtual void use() = 0;
 };
 
 #endif

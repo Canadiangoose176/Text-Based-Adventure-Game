@@ -1,7 +1,7 @@
 #ifndef ACTION_H
 #define ACTION_H
 
-#include "Player.h"
+class Player; // forward declaration
 #include <string> 
 
 class Action {

@@ -1,6 +1,7 @@
 #include "NPC.h"
 #include "Item.h"
 #include "Action.h"
+#include "Environment.h"
 #include <iostream>
 #include <algorithm>
 
@@ -9,7 +10,7 @@ Environment::Environment() : description("") {} //default constructor
 Environment::Environment(std::string description,
                          std::string exploreDescription,
                          std::vector<Action*> actions,
-                         Item item,
+                         Item* item,
                          NPC* npc)
     : description(description),
       exploreDescription(exploreDescription),
@@ -45,9 +46,10 @@ void Environment::describe() const{
     std::cout << description << std:: endl;
 }
 
-void Environment::writeActions() const { //list availble actions in the environment
+void Environment::writeActions() const {
     for (const auto& action : actions) {
-        std:: cout << action->getDescription() << std:: endl;
-
+        if (action != nullptr) {
+            std::cout << action->getDescription() << std::endl;
+        }
     }
 }

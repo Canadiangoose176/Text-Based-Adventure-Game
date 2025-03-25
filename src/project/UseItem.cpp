@@ -1,6 +1,8 @@
 #include "UseItem.h"
 #include "Player.h"
 
+#include <iostream>
+
 //constuctor
 UseItem::UseItem(Player* p, Item* item) // "Use item" can be adjusted
         : Action("Use item", p), item(item) {}

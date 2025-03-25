@@ -1,9 +1,7 @@
 #ifndef NPC_H
 #define NPC_H
 
-#include "Item.h"
-#include "Environment.h"
-
+#include <string>
 #include <vector>
 
 

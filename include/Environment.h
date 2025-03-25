@@ -1,9 +1,9 @@
 #ifndef ENVIRONMENT_H
 #define ENVIRONMENT_H
 
-class Action;
+#include "Action.h"
 #include "Item.h"
-class NPC;
+#include "NPC.h"
 
 #include <string>
 #include <vector>
@@ -23,7 +23,7 @@ public:
     Environment(std::string description,
                 std::string exploreDescription,
                 std::vector<Action*> actions,
-                Item item,
+                Item* item,
                 NPC* npc);
     // Destructor
     virtual ~Environment();

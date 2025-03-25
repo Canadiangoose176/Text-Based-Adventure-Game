@@ -1,9 +1,7 @@
 #ifndef FOREST_H
 #define FOREST_H
 
-#include "Action.h"
-#include "Item.h"
-#include "NPC.h"
+#include "Environment.h"
 
 #include <string>
 #include <vector>

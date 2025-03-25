@@ -1,9 +1,7 @@
 #ifndef CAVE_H
 #define CAVE_H
 
-#include "Action.h"
-#include "Item.h"
-#include "NPC.h"
+#include "Environment.h"
 
 #include <string>
 #include <vector>
@@ -14,10 +12,19 @@ private:
 public:
     // Constructors
     Cave();
-    Cave(std::string description);
-    Cave(std::string description, Item item);
-    Cave(std::string description, Item item, NPC* npc);
-    Cave(std::string description, NPC* npc);
+    Cave(std::string description,
+        std::string exploreDescription,
+        std::vector<Action*> actions,
+        Item* item,
+        NPC* npc);
+    /*
+    I think we dont need these and can just use the constructor above
+    with empty values for things we dont need - Jachin
+    Cave(std::string description, std::string exploreDescription);
+    Cave(std::string description, std::string exploreDescription, Item item);
+    Cave(std::string description, std::string exploreDescription, Item item, NPC* npc);
+    Cave(std::string description, std::string exploreDescription, NPC* npc);
+    */
     // Destructor
     ~Cave();
     // Member functions
