@@ -27,3 +27,11 @@ Cave::Cave(std::string description, Item item, NPC* npc) {
 }
 */
 Cave::~Cave() {}
+
+void Cave::Enter() const {
+
+}
+
+void Cave::Exit() const {
+    
+}
