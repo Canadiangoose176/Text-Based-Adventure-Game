@@ -7,14 +7,14 @@
 #include <vector>
 
 class City : public Environment {
-    private:
-    
     public:
-        City();
-        City(std::string description);
-        City(std::string description, Item item);
-        City(std::string description, Item item, NPC* npc);
-
+    
+    City(std::string description,
+        std::string exploreDescription,
+        std::vector<Action*> actions,
+        Item* item,
+        NPC* npc);
+        
         ~City();
 
         void Enter() const override;

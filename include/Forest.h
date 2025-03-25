@@ -7,14 +7,14 @@
 #include <vector>
 
 class Forest : public Environment {
-    private:
-
     public:
-        Forest();
-        Forest(std::string description);
-        Forest(std::string description, Item item);
-        Forest(std::string description, Item item, NPC* npc);
-
+    
+    Forest(std::string description,
+        std::string exploreDescription,
+        std::vector<Action*> actions,
+        Item* item,
+        NPC* npc);
+        
         ~Forest();
 
         void Enter() const override;

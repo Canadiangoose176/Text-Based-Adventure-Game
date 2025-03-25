@@ -7,11 +7,9 @@
 #include <vector>
 
 class Cave : public Environment {
-private:
-    //
+    
 public:
     // Constructors
-    Cave();
     Cave(std::string description,
         std::string exploreDescription,
         std::vector<Action*> actions,
