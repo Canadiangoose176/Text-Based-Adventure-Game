@@ -1,3 +1,5 @@
+# Revision History -- at the bottom of the document
+################################################################################
 # Compiler and Flags
 CXX = g++
 CXXVERSION = -std=c++17
@@ -6,53 +8,86 @@ CXXWITHCOVERAGEFLAGS = $(CXXFLAGS) -fprofile-arcs -ftest-coverage
 LINKFLAGS = -lgtest -lpthread
 
 # Directories
-SRC_DIR = src/project
-TEST_DIR = test
-INCLUDE_DIR = include
-INCLUDE = -I$(INCLUDE_DIR)
+SRC_DIR = src
+PROJECT_SRC_DIR = src/project
+GTEST_DIR = test
+SRC_INCLUDE = include
+INCLUDE = -I$(SRC_INCLUDE)
 
 # Source Files
-MAIN_SOURCE = src/project/main1.cpp  # Your game's main file
-SRC_FILES = $(filter-out $(MAIN_SOURCE), $(wildcard $(SRC_DIR)/*.cpp))  # All except main1.cpp
-TEST_SOURCES = $(wildcard $(TEST_DIR)/*.cpp)  # All test files
+PROJECT_SOURCES = $(wildcard $(PROJECT_SRC_DIR)/*.cpp)
+TEST_SOURCES = $(wildcard $(GTEST_DIR)/*.cpp)
+MAIN_SOURCE = $(PROJECT_SRC_DIR)/main1.cpp  # Your specific main file
 
 # Executables
 PROJECT = project
 GTEST = test_$(PROJECT)
 
-# Default Target
-.DEFAULT_GOAL: all
+# Pipeline Variables
+VERSION = 1.0.0
 
-# Main Build Target (game executable)
-$(PROJECT): $(SRC_FILES) $(MAIN_SOURCE)
+################################################################################
+# Targets
+################################################################################
+
+# Main project build (excludes test files)
+$(PROJECT): $(filter-out $(TEST_SOURCES), $(PROJECT_SOURCES))
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
-# Test Build Target (test executable)
-$(GTEST): $(TEST_SOURCES) $(SRC_FILES)
+# Test executable build (excludes main1.cpp)
+$(GTEST): $(filter-out $(MAIN_SOURCE), $(PROJECT_SOURCES)) $(TEST_SOURCES)
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(LINKFLAGS)
 
-# Test Execution
+# Pipeline-compatible targets
+.PHONY: version
+version:
+	@echo "Version: $(VERSION)"
+	@echo "Git Commit: $(shell git rev-parse --short HEAD)"
+	@echo "Build Date: $(shell date)"
+	@echo "Compiler: $(shell $(CXX) --version | head -n 1)"
+	doxygen --version
+	cppcheck --version
+	cpplint --version
+	gcov --version
+	lcov --version
+	valgrind --version
+
+.PHONY: docs
+docs:
+	doxygen docs/code/doxyfile
+
+# Test targets
+.PHONY: test
 test: $(GTEST)
 	./$(GTEST)
 
-# Coverage Report
+.PHONY: memcheck
+memcheck: $(GTEST)
+	valgrind --tool=memcheck --leak-check=yes --error-exitcode=1 ./$(GTEST)
+
+.PHONY: coverage
 coverage: clean
-	$(CXX) $(CXXWITHCOVERAGEFLAGS) -o $(GTEST) $(TEST_SOURCES) $(SRC_FILES) $(LINKFLAGS)
+	$(CXX) $(CXXWITHCOVERAGEFLAGS) -o $(GTEST) $(filter-out $(MAIN_SOURCE), $(PROJECT_SOURCES)) $(TEST_SOURCES) $(LINKFLAGS)
 	./$(GTEST)
-	lcov --capture --directory . --output-file coverage.info
+	lcov --capture --directory . --output-file coverage.info --rc lcov_branch_coverage=1
+	lcov --extract coverage.info "*$(PROJECT_SRC_DIR)/*" -o coverage.info
 	genhtml coverage.info --output-directory coverage
 
+.PHONY: static
+static:
+	cppcheck --verbose --enable=all $(PROJECT_SRC_DIR) $(GTEST_DIR) $(SRC_INCLUDE) --suppress=missingInclude --error-exitcode=1
+
+.PHONY: style
+style:
+	cpplint $(PROJECT_SRC_DIR)/* $(GTEST_DIR)/* $(SRC_INCLUDE)/*
+
 # Cleanup
+.PHONY: clean
 clean:
 	rm -f $(PROJECT) $(GTEST) *.o *.gcno *.gcda coverage.info
-	rm -rf coverage
+	rm -rf coverage docs/code/html
 
-# Static Analysis
-static:
-	cppcheck --enable=all $(SRC_DIR) $(TEST_DIR) $(INCLUDE_DIR)
+.PHONY: all
+all: $(PROJECT) test
 
-# Style Check
-style:
-	cpplint $(SRC_DIR)/* $(TEST_DIR)/* $(INCLUDE_DIR)/*
-
-.PHONY: all test clean coverage static style
+.DEFAULT_GOAL = all
