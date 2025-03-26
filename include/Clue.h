@@ -2,6 +2,7 @@
 #define CLUE_H
 
 #include "Item.h"
+#include <string>
 
 class Clue : public Item {
     private:
@@ -14,7 +15,6 @@ class Clue : public Item {
         void use() override;
 
         std:: string getHint() const; //getter for hint
-
 };
 
 #endif

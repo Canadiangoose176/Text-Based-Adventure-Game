@@ -14,12 +14,11 @@ class City : public Environment {
         std::vector<Action*> actions,
         Item* item,
         NPC* npc);
-        
+
         ~City();
 
         void Enter() const override;
         void Exit() const override;
-
 };
 
 #endif

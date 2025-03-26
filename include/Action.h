@@ -2,14 +2,16 @@
 #define ACTION_H
 
 class Player; // forward declaration
-#include <string> 
+#include <string>
 
 class Action {
-protected:
+    protected:
+    
     std::string description;
     Player* player;
 
-public:
+    public:
+    
     Action();
     Action(const std::string& desc, Player* p);
 

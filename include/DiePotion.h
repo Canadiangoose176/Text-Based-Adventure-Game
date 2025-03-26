@@ -2,6 +2,7 @@
 #define DIEPOTION_H
 
 #include "Item.h"
+#include <string>
 
 class DiePotion : public Item {
     public:

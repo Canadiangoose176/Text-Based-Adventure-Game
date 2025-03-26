@@ -2,6 +2,7 @@
 #define VIEWINVENTORY_H
 
 #include "Action.h"
+#include "Player.h"
 
 class ViewInventory : public Action {
     public:
