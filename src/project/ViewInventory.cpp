@@ -7,9 +7,9 @@
 ViewInventory::ViewInventory(Player* p) : Action("view inventory", p){}
 
 void ViewInventory::perform() {
-    const Inventory& inventory = player-> getInventory(); 
+    Inventory* inventory = player->getInventory(); 
 
-    const std::vector<Item*>& items = inventory.getItems(); //get list of items
+    const std::vector<Item*>& items = inventory->getItems(); //get list of items
 
     std::cout << "==== Inventory ====" <<std:: endl;
     

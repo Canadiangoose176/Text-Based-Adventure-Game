@@ -14,12 +14,12 @@ Player::Player(Environment* environment, int initialHP):
     health(initialHP) {}
 
     
-Inventory& Player:: getInventory() { //access the inventory (non-const version)
-    return inventory;
+Inventory* Player:: getInventory() { //access the inventory (non-const version)
+    return &inventory;
 }
 
-const Inventory& Player::getInventory() const { // access inventory (const version)
-    return inventory;
+const Inventory* Player::getInventory() const { // access inventory (const version)
+    return &inventory;
 }
 
 int Player::getHealth() const {

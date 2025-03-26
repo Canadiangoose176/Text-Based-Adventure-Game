@@ -17,8 +17,8 @@ public:
     Player(Environment* environment);
     Player(Environment* environment, int initalHP);
 
-    Inventory& getInventory(); // non-const version
-    const Inventory& getInventory() const; // const version 
+    Inventory* getInventory(); // non-const version
+    const Inventory* getInventory() const; // const version 
     
     int getHealth() const; //getter for health
     void setHealth(int newHP); // setter for HP

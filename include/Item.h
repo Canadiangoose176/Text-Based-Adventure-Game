@@ -9,7 +9,7 @@ class Item {
 
     public:
         Item();
-        Item(const std:: string& description); //constructor
+        Item(const std::string& description); //constructor
 
         std::string getDescription() const; //getter for description
         virtual ~Item();
