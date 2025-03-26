@@ -1,34 +1,200 @@
+# Revision History -- at the bottom of the document
+################################################################################
+# The targets in this file are used in .gitlab-ci.yml and  the files created
+# are found in the .gitignore
+################################################################################
+# Changing any names below can change the target names which will require that
+# you update .gitlab_ci.yml and .gitignore
+################################################################################
 # Compiler
 CXX = g++
 
+################################################################################
+# Variable definitions
+################################################################################
 # Compiler flags
 CXXFLAGS = -Wall -Wextra -std=c++17 -g -Iinclude
 
+# Executable names
+PROJECT = project
+GTEST = test_${PROJECT}
 # Source files
 SRC_DIR = src/project
 SRC_FILES = $(wildcard $(SRC_DIR)/*.cpp)
 
+# Compilation command and flags
+CXX=g++
+CXXVERSION= -std=c++14
+CXXFLAGS= ${CXXVERSION} -g
+CXXWITHCOVERAGEFLAGS = ${CXXFLAGS} -fprofile-arcs -ftest-coverage
+LINKFLAGS= -lgtest
 # Object files
 OBJ_FILES = $(SRC_FILES:.cpp=.o)
 
+# Directories
+SRC_DIR = src
+PROJECT_SRC_DIR = src/project
+GTEST_DIR = test
+SRC_INCLUDE = include
+INCLUDE = -I ${SRC_INCLUDE}
 # Output executable
 TARGET = project
 
+# Tool variables
+GCOV = gcov
+LCOV = lcov
+COVERAGE_RESULTS = results.coverage
+COVERAGE_DIR = coverage
+STATIC_ANALYSIS = cppcheck
+STYLE_CHECK = cpplint
+DESIGN_DIR = docs/design
+DOXY_DIR = docs/code
 # Default rule: Compile the program
 all: $(TARGET)
 
+################################################################################
+# Targets
+################################################################################
 # Link object files into the final executable and remove them afterward
 $(TARGET): $(OBJ_FILES)
 	$(CXX) $(OBJ_FILES) -o $(TARGET)
 	rm -f $(OBJ_FILES)  # Remove .o files after linking
 
+# Default goal
+.DEFAULT_GOAL := compileProject
+
+################################################################################
+# Clean-up targets
+################################################################################
+
+.PHONY: clean-cov
+clean-cov:
+	rm -rf *.gcov *.gcda *.gcno ${COVERAGE_RESULTS} ${COVERAGE_DIR}
+
+.PHONY: clean-docs
+clean-docs:
+	rm -rf docs/code/html
+
+.PHONY: clean-exec
+clean-exec:
+	rm -rf ${PROJECT} ${GTEST} ${PROJECT}.exe ${GTEST}.exe
+
+.PHONY: clean-obj
+clean-obj:
+	rm -rf ${SRC}/*.o
+
+.PHONY: clean-temp
+clean-temp:
+	rm -rf *~ \#* .\#* \
+	${SRC_DIR}/*~ ${SRC_DIR}/\#* ${SRC_DIR}/.\#* \
+	${GTEST_DIR}/*~ ${GTEST_DIR}/\#* ${GTEST_DIR}/.\#* \
+	${SRC_INCLUDE}/*~ ${SRC_INCLUDE}/\#* ${SRC_INCLUDE}/.\#* \
+	${PROJECT_SRC_DIR}/*~ ${PROJECT_SRC_DIR}/\#* ${PROJECT_SRC_DIR}/.\#* \
+	${DESIGN_DIR}/*~ ${DESIGN_DIR}/\#* ${DESIGN_DIR}/.\#* \
+	*.gcov *.gcda *.gcno 
+
+.PHONY: clean
+clean: clean-cov clean-docs clean-exec clean-obj clean-temp
+
+################################################################################
+# Compilaton targets
+################################################################################
+
+# default rule for compiling .cc to .o
 # Compile .cpp files into .o files
 %.o: %.cpp
+	${CXX} ${CXXFLAGS} -c $< -o $@
+
+# Compilation targets
+
+# compilation for performing testing
+# using the files in include, src, and test, but not src/project
+${GTEST}: ${GTEST_DIR} ${SRC_DIR} clean-exec
+	${CXX} ${CXXFLAGS} -o ./${GTEST} ${INCLUDE} \
+	${GTEST_DIR}/*.cpp ${SRC_DIR}/*.cpp ${LINKFLAGS}
+
+# compilation for making the project
+# using the files in include, src, and src/project, but not test
+compileProject: ${SRC_DIR} ${PROJECT_SRC_DIR} clean-exec
+	${CXX} ${CXXVERSION} -o ${PROJECT} ${INCLUDE} \
+	${SRC_DIR}/*.cpp ${PROJECT_SRC_DIR}/*.cpp
+
+################################################################################
+# Test targets
+################################################################################
+
+# To perform all tests
+all: ${GTEST} memcheck coverage docs static style
+
+# To perform the memory checks
+memcheck: ${GTEST}
+	valgrind --tool=memcheck --leak-check=yes --error-exitcode=1 ./${GTEST}
+
+# To perform the code coverage checks
+coverage: clean-exec clean-cov
+	${CXX} ${CXXWITHCOVERAGEFLAGS} -o ./${GTEST} ${INCLUDE} \
+	${GTEST_DIR}/*.cpp ${SRC_DIR}/*.cpp ${LINKFLAGS}
+	./${GTEST}
+	# Determine code coverage
+	${LCOV} --capture --gcov-tool ${GCOV} --directory . --output-file \
+	${COVERAGE_RESULTS} --rc lcov_branch_coverage=1
+	# Only show code coverage for the source code files (not library files)
+	${LCOV} --extract ${COVERAGE_RESULTS} */*/*/${SRC_DIR}/* -o \
+	${COVERAGE_RESULTS}
+	#Generate the HTML reports
+	genhtml ${COVERAGE_RESULTS} --output-directory ${COVERAGE_DIR}
+	#Remove all of the generated files from gcov
+	make clean-temp
+
+# To perform the static check 
+static: ${SRC_DIR} ${GTEST_DIR}
+	${STATIC_ANALYSIS} --verbose --enable=all ${SRC_DIR} ${GTEST_DIR} \
+	${SRC_INCLUDE} --suppress=missingInclude --error-exitcode=1
+
+# To perform the style check
+style: ${SRC_DIR} ${GTEST_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
+	${STYLE_CHECK} ${SRC_DIR}/* ${GTEST_DIR}/* ${SRC_INCLUDE}/* \
+	${PROJECT_SRC_DIR}/*
+
+################################################################################
+# Documentation target
+################################################################################
+
+# To produce the documentation
+.PHONY: docs
+docs: ${SRC_INCLUDE}
+	doxygen ${DOXY_DIR}/doxyfile
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+# To produce version report
+.PHONY: version
+version:
+	doxygen --version
+	cppcheck --version
+	cpplint --version
+	gcc --version
+	${VERSION}
+	gcov --version
+	lcov --version
+	valgrind --version
+# Ask Trent where this script can be found
+#	gtest-config
 # Clean rule to remove compiled files
 clean:
 	rm -f $(OBJ_FILES) $(TARGET)
 
+################################################################################
+# Revision History
+################################################################################
+# Updated: 2022-12-15 Nicole Wilson <n.wilson@uleth.ca>
+#  Removed all references to OS as the pipelines are now running on Ubuntu
+################################################################################
+# Updated: 2022-10-19 Dr. J. Anvik <john.anvik@uleth.ca>
+#  Changed the static command to make the pipeline fail on exit with errors.
+################################################################################
+# Updated: 2022-09-11 Nicole Wilson <n.wilson@uleth.ca>
+#  Added reference to OS in setting of STYLE_CHECK.
+#  This is a temporary measure until the pipelines are running on Ubuntu
+################################################################################
 # Phony targets (not real files)
 .PHONY: all clean
