@@ -6,6 +6,8 @@
 #include "Weapon.h"
 #include "Player.h"
 #include "Item.h"
+#include "DiePotion.h"
+#include "UseItem.h"
 
 int main() {
     std::cout << "==== GAME START TEST ====" << std::endl;
@@ -15,7 +17,7 @@ int main() {
     Cave* cave = new Cave("A dark cave", "A dark cave with a faint light at the end", {}, nullptr, nullptr);
     std:: cout << "Created cave: " << cave -> getDescription() << std::endl;
     
-    // TEST 2: Plater creation
+    // TEST 2: Player creation
     std::cout << "\n Player creation...." << std::endl;
     Player* player = new Player(cave, 100);
     std::cout << "Player hp: " << player-> getHealth() << std:: endl;
@@ -25,6 +27,38 @@ int main() {
     Weapon* sword = new Weapon ("Steel Sword", 5);
     player-> getInventory()->addItem(sword);
     std::cout<< " Inventryy count: " << player-> getInventory()-> size() << std::endl;
+
+    //TEST 4: DiePotion use test
+    std::cout << "\n TEST of DiePotion " << std::endl;
+    DiePotion* poison = new DiePotion(" A bubbling black liquid that smells like death");
+
+    std::cout << "\n adding poison tho inventory..." << std::endl;
+    player->getInventory()->addItem(poison);
+
+    //TEST NEW INVENTORY COUNT
+    std::cout << "\n after adding POtion to inventory... \nInventory Count: " << 
+        player-> getInventory() -> size() <<std::endl;
+
+    //TEST: UseItem() on Potion
+    std:: cout << "\n Testing UseItem Action ...." << std::endl;
+    UseItem usePotion(player, poison); //create useItem action
+
+    if (usePotion.canPerform()) {
+        std::cout << "player HP before: " << player->getHealth() <<std::endl;
+        usePotion.perform();
+        std::cout << "Player HP after: " << player->getHealth() <<std::endl;
+    }
+    //TEST: UseItem() on Weapon
+    std:: cout << "\n Using Weapon....." << std::endl;
+
+    UseItem useSword(player, sword); // create useSword
+    if (useSword.canPerform()) {
+        useSword.perform(); 
+    }
+
+    delete player; 
+    delete cave;
+
 
     /*std::vector<Environment*> environments = {cave};
     std::vector<NPC*> npcs = {};

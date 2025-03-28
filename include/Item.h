@@ -2,6 +2,7 @@
 #define ITEM_H
 
 #include <string>
+class Player;
 
 class Item {
     protected:
@@ -13,7 +14,7 @@ class Item {
 
         std::string getDescription() const; //getter for description
         virtual ~Item();
-        virtual void use() = 0;
+        virtual void use(Player* target) = 0;
 };
 
 #endif

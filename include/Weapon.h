@@ -11,7 +11,7 @@ class Weapon: public Item {
 
         ~Weapon();
 
-        void use() override;
+        void use(Player* target) override;
 
         int getPower() const; // getter for power level
 

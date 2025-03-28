@@ -11,7 +11,7 @@ void ViewInventory::perform() {
 
     const std::vector<Item*>& items = inventory->getItems(); //get list of items
 
-    std::cout << "==== Inventory ====" <<std:: endl;
+    std::cout << "==== Inventory ====" << std:: endl;
     
     if (items.empty()) {
         std::cout << "Your inventroy is empty." << std::endl;

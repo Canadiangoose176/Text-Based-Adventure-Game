@@ -10,7 +10,8 @@ class DiePotion : public Item {
 
         ~DiePotion() override;
 
-        void use() override;
+        void use(Player* target) override;
+
 };
 
 #endif
