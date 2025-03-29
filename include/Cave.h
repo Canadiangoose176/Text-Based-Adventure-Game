@@ -25,6 +25,7 @@ class Cave : public Environment {
         void Exit() const override;
     // Unique member functions
         void caveIn();
+        void totalCollapse();
 };
 
 #endif
