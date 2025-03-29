@@ -8,8 +8,8 @@
 class Player {
 private:
     Inventory inventory; //Player's inventory
-    int health;
     Environment* environment;
+    int health;
 
 public:
     // Constructors
