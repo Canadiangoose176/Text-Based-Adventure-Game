@@ -5,51 +5,65 @@
 #include <iostream>
 #include <algorithm>
 
-Environment::Environment() : description("") {} //default constructor
+Environment::Environment() : description(""), exploreDescription(""), containedItem(nullptr), containedNPC(nullptr) {}
 
 Environment::Environment(std::string description,
                          std::string exploreDescription,
-                         std::vector<Action*> actions,
                          Item* item,
                          NPC* npc)
     : description(description),
       exploreDescription(exploreDescription),
-      actions(actions),
       containedItem(item),
       containedNPC(npc) {}
 
-Environment::~Environment() {//destructor
-    for (auto action : actions) {
-        delete action;
-    }
+Environment::~Environment() {
+    clearActions();
+    delete containedItem;
+    delete containedNPC;
 }
 
 std::string Environment::getDescription() const {
     return description;
 }
 
-std::vector<Action*> Environment::getActions() const {
-    return actions;
+const std::vector<Action*>& Environment::getActions() const {
+    return availableActions;
 }
 
-void Environment::addAction(Action* a) {
-    actions.push_back(a);
-}
-
-void Environment::removeAction(Action* a) { 
-    auto i = std::find(actions.begin(), actions.end(), a); //using find()
-    if (i != actions.end()){
-        actions.erase(i);
+void Environment::addAction(Action* action) {
+    if (action) {
+        availableActions.push_back(action);
     }
 }
-void Environment::describe() const{
-    std::cout << description << std:: endl;
+
+void Environment::removeAction(const std::string& actionName) { 
+    availableActions.erase(
+        std::remove_if(availableActions.begin(), availableActions.end(),
+            [&actionName](Action* a) {
+                return a && a-> getDescription() == actionName;
+            }),
+        availableActions.end());
 }
 
-void Environment::writeActions() const {
-    for (const auto& action : actions) {
-        if (action != nullptr) {
+void Environment::describe() const{
+    std::cout << description << std:: endl;
+    if (!exploreDescription.empty()) {
+        std::cout << exploreDescription << "\n";
+    }
+}
+
+void Environment::displayAvailableActions() const {
+    std::cout << "\n Available actions :\n";
+    for (const auto& action : availableActions) {
+        if (action && action->canPerform()) {
             std::cout << action->getDescription() << std::endl;
         }
     }
 }
+
+void Environment::clearActions() {
+    for (Action* action : availableActions) {
+        delete action;
+    }
+    availableActions.clear();
+}  

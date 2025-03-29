@@ -1,4 +1,3 @@
-/*
 
 #include "Inventory.h"
 #include "Item.h"
@@ -26,5 +25,5 @@ TEST(TestInventory, getItemsTest) {
 
 }
 
-*/
+
 

@@ -14,12 +14,12 @@ int main() {
 
     // TEST 1: environment creation
     std::cout << "\n Environment creation ..." <<std::endl;
-    Cave* cave = new Cave("A dark cave", "A dark cave with a faint light at the end", {}, nullptr, nullptr);
+    Cave* cave = new Cave("A dark cave", "A dark cave with a faint light at the end", nullptr, nullptr);
     std:: cout << "Created cave: " << cave -> getDescription() << std::endl;
     
     // TEST 2: Player creation
     std::cout << "\n Player creation...." << std::endl;
-    Player* player = new Player(cave, 100);
+    Player* player = new Player(100);
     std::cout << "Player hp: " << player-> getHealth() << std:: endl;
     
     //TEST 3: Inventory system
@@ -51,7 +51,7 @@ int main() {
     //TEST: UseItem() on Weapon
     std:: cout << "\n Using Weapon....." << std::endl;
 
-    UseItem useSword(player, sword); // create useSword
+    UseItem useSword(player, sword); // create another useitem 
     if (useSword.canPerform()) {
         useSword.perform(); 
     }
@@ -66,7 +66,7 @@ int main() {
     Game* game = new Game(player, environments, npcs);
     Weapon* sword = new Weapon("A shiny sword", 5);
     game->player->getInventory()->addItem(sword);
-    std::cout << player->getInventory()->size() << std::endl;*/
-    
+    std::cout << player->getInventory()->size() << std::endl;
+    */
     return 0;
 }

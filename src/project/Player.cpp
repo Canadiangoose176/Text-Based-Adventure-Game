@@ -3,7 +3,7 @@
 #include "Environment.h"
 
 
-Player::Player() : environment(nullptr), health(10)  {} // default constructor. Default hp: 10
+/*Player::Player() : environment(nullptr), health(10)  {} // default constructor. Default hp: 10
 
 Player::Player(Environment* environment):
     environment(environment),
@@ -12,13 +12,18 @@ Player::Player(Environment* environment):
 Player::Player(Environment* environment, int initialHP):
     environment(environment),
     health(initialHP) {}
-
+*/
     
-Inventory* Player:: getInventory() { //access the inventory (non-const version)
+Player::Player() : health(10) {} //default
+Player::Player(int currentHP) : health(currentHP) {}
+Player::~Player() {}
+
+
+const Inventory* Player::getInventory() const { // access inventory (const version)
     return &inventory;
 }
 
-const Inventory* Player::getInventory() const { // access inventory (const version)
+Inventory* Player::getInventory() {
     return &inventory;
 }
 
@@ -30,10 +35,6 @@ void Player::setHealth(int newHP){
     health = newHP;
 }
 
-void Player::setEnvironment(Environment* environment) { // envronment setter
-    this->environment = environment;
-}
-
-Environment* Player::getEnvironment() const { //environment getter
-    return environment;
+bool Player::isAlive() const {
+    return health > 0;
 }
