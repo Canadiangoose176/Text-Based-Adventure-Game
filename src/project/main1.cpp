@@ -14,7 +14,7 @@ int main() {
 
     // TEST 1: environment creation
     std::cout << "\n Environment creation ..." <<std::endl;
-    Cave* cave = new Cave("A dark cave", "A dark cave with a faint light at the end", nullptr, nullptr);
+    Cave* cave = new Cave("A dark cave", "A dark cave with a faint light at the end", nullptr, nullptr,nullptr);
     std:: cout << "Created cave: " << cave -> getDescription() << std::endl;
     
     // TEST 2: Player creation

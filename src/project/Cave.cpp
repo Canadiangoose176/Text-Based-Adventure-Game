@@ -9,7 +9,7 @@ Cave::Cave(std::string description,
     Item* item,
     NPC* npc,
     Player* player): Environment(description, exploreDescription, item, npc){}
-      Player*(player){};
+      Player* player{};
 
 Cave::~Cave() {}
 

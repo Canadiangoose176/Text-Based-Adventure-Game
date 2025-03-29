@@ -32,7 +32,7 @@ bool NPC::getFriendly() const{
 void NPC::setStrength(int s) {
     strength = s;
 }
-int getStrength() const {
+int NPC::getStrength() const {
     return strength;
 }
 
