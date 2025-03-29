@@ -9,7 +9,7 @@
 
 class Cave : public Environment {
     private:
-    Player* player
+    Player* player;
 
     public:
     // Constructors
@@ -23,6 +23,8 @@ class Cave : public Environment {
     // Member functions
         void Enter() const override;
         void Exit() const override;
+    // Unique member functions
+        void caveIn();
 };
 
 #endif
