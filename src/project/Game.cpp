@@ -1,7 +1,15 @@
-#include "Game.h"
+/*#include "Game.h"
 #include "Action.h"
+#include "Cave.h"
+#include "Help.h"
+#include "Forest.h"
+#include "ViewInventory.h"
+#include "NPC.h"
+#include "GrabItem.h"
 #include "Environment.h"
+#include "Talk.h"
 #include <iostream>
+
 
 Game::Game() : player(new Player()), currentRoomIndex(0) {
     
@@ -14,19 +22,20 @@ Game::~Game() {
     delete player;
 }
 
-/*Game creates player, vector of rooms while Environement contains vector of actions
+Game creates player, vector of rooms while Environement contains vector of actions
 We also need to justify using Inheritance for Cave, City, Forest (they need to have Behaviour Difference/
-unique data members/unique methods)*/
+unique data members/unique methods)
 
 void Game::initializeWorld() {
     // Create rooms
     Environment* cave1 = new Cave("A dark cave", "The walls glisten with moisture");
     Environment* forest1 = new Forest("Enchanted forest", "Ancient trees whisper in the wind");
-    rooms = {cave1, forest1}; //indexed rooms 
+    rooms.push_back(cave1);
+    rooms.push_back(forest1);
 
     // Add room contents
-    cave->setContainedItem(new Item("Torch"));
-    forest->setContainedNPC(new NPC("Elf"));
+    cave1->setContainedItem(new Item("Torch"));
+    forest1->setContainedNPC(new NPC("Elf"));
 
     rooms.push_back(cave1);
     rooms.push_back(forest1);
@@ -61,10 +70,10 @@ void Game::cleanupActions() {
     }
 }
 
-bool Game::moveToNextRoom() const {
+bool Game::moveToNextRoom() {
     if (currentRoomIndex + 1 < rooms.size()) {
         currentRoomIndex++;
         return true;
     }
     return false;
-}
+}*/
