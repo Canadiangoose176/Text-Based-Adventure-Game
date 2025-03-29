@@ -9,15 +9,19 @@ class Player {
 private:
     Inventory inventory; //Player's inventory
     int health;
+    Environment* environment;
 
 public:
     // Constructors
     Player();
-    Player(int currentHP);
+    Player(Environment* environment, int currentHP);
     ~Player();
 
     Inventory* getInventory(); // non-const version
     const Inventory* getInventory() const; // const version 
+
+    Environment* getEnvironment() const;
+    void setEnvironment(Environment* environment);
     
     int getHealth() const;
     void setHealth(int newHP);

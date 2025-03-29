@@ -5,17 +5,11 @@
 
 Player::Player() : environment(nullptr), health(10)  {} // default constructor. Default hp: 10
 
-Player::Player(Environment* environment):
-    environment(environment),
-    health(10) {}
-
 Player::Player(Environment* environment, int initialHP):
     environment(environment),
     health(initialHP) {}
 
     
-Player::Player() : health(10) {} //default
-Player::Player(int currentHP) : health(currentHP) {}
 Player::~Player() {}
 
 
@@ -25,6 +19,14 @@ const Inventory* Player::getInventory() const { // access inventory (const versi
 
 Inventory* Player::getInventory() {
     return &inventory;
+}
+
+Environment* Player::getEnvironment() const{
+    return environment;
+}
+
+void Player::setEnvironment(Environment* e) {
+    environment = e;
 }
 
 int Player::getHealth() const {
