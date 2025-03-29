@@ -14,6 +14,7 @@ class Action {
     
     Action();
     Action(const std::string& desc, Player* p);
+    Action(Player* p); // for move.cpp implementation
 
     virtual ~Action();// virtual destructor
     virtual std::string getDescription() const; //getter for description
