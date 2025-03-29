@@ -11,7 +11,7 @@ class Move : public Action {
         Environment* nextEnvironment; //ptr to next env
     public:
         Move(Player* p,
-            const std:: string& direction,
+            const std::string& direction,
             Environment* nextEnv); // construct
 
         void perform() override;

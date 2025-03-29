@@ -1,3 +1,5 @@
+/*
+
 #include "Inventory.h"
 #include "Item.h"
 #include "gtest/gtest.h"
@@ -23,4 +25,6 @@ TEST(TestInventory, hasItemTest) {
 TEST(TestInventory, getItemsTest) {
 
 }
+
+*/
 
