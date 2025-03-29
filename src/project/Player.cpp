@@ -3,7 +3,7 @@
 #include "Environment.h"
 
 
-/*Player::Player() : environment(nullptr), health(10)  {} // default constructor. Default hp: 10
+Player::Player() : environment(nullptr), health(10)  {} // default constructor. Default hp: 10
 
 Player::Player(Environment* environment):
     environment(environment),
@@ -12,7 +12,7 @@ Player::Player(Environment* environment):
 Player::Player(Environment* environment, int initialHP):
     environment(environment),
     health(initialHP) {}
-*/
+
     
 Player::Player() : health(10) {} //default
 Player::Player(int currentHP) : health(currentHP) {}

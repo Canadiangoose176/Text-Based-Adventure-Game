@@ -1,7 +1,7 @@
 #include "GrabItem.h"
 #include "Player.h"
 
-/*GrabItem::GrabItem(Player* p, Item* item)
+GrabItem::GrabItem(Player* p, Item* item)
  : Action("Grab an item", p), item(item) {}
 
 void GrabItem::perform() {
@@ -13,4 +13,4 @@ void GrabItem::perform() {
 
 bool GrabItem::canPerform() const {
     return player->getEnvironment()->getContainedItem() != nullptr;
-}*/
+}
