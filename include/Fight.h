@@ -9,7 +9,7 @@ class Fight : public Action {
         NPC* npc; //Ptr to NPC to fight
     
     public:
-        Fight(Player* p, NPC* npc); //constructor
+        Fight(std::string desc, Player* p, NPC* npc); //constructor
 
         ~Fight();
 

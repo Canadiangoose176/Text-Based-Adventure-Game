@@ -3,9 +3,10 @@
 #include "Environment.h"
 
 
-Player::Player() : environment(nullptr), health(10)  {} // default constructor. Default hp: 10
+Player::Player() : inventory({}), environment(nullptr), health(10) {} // default constructor. Default hp: 10
 
 Player::Player(Environment* environment, int initialHP):
+    inventory({}),
     environment(environment),
     health(initialHP) {}
 

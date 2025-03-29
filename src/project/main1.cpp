@@ -19,7 +19,7 @@ int main() {
     
     // TEST 2: Player creation
     std::cout << "\n Player creation...." << std::endl;
-    Player* player = new Player(100);
+    Player* player = new Player(cave, 100);
     std::cout << "Player hp: " << player-> getHealth() << std:: endl;
     
     //TEST 3: Inventory system
