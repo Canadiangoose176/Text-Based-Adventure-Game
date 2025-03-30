@@ -3,6 +3,7 @@
 #include "Weapon.h"
 #include <vector>
 #include <iostream>
+#include <algorithm>
 
 Fight::Fight(std::string desc, Player* p, NPC* npc) :
             Action(desc, p), npc(npc) {}
@@ -10,6 +11,8 @@ Fight::Fight(std::string desc, Player* p, NPC* npc) :
 bool Fight::canPerform() const{
     return (npc != nullptr && npc->getFriendly() == false);
 }
+
+Fight::~Fight(){}
 
 void Fight::perform() {
     // find player's power level
