@@ -16,11 +16,25 @@ void ViewInventory::perform() {
     if (items.empty()) {
         std::cout << "Your inventroy is empty." << std::endl;
     } else {
+        int count = 0;
         for (Item* item : items) {
-            std::cout << "- " << item->getDescription() <<std::endl; //display each item
+            std::cout << "- " << count << ": " << item->getDescription() <<std::endl; //display each item
+            count++;
         }
     }
     std::cout << "================" <<std::endl;
+    std::cout << "Select an item to use (or 99 to exit): " << std::endl;
+    int selection;
+    std::cin >> selection;
+    if (selection >= 0 && selection < int(items.size())) {
+        items[selection]->use(player); //use the selected item
+    } else if (selection == 99) {
+        std::cout << "Exiting inventory view." << std::endl;
+    } else {
+        std::cout << "Invalid selection." << std::endl;
+    }
+    std::cout << "================" <<std::endl;
+
 }
 
 bool ViewInventory::canPerform() const{

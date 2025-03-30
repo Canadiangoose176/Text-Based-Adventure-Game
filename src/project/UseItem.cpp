@@ -15,6 +15,5 @@ void UseItem::perform(){
 
 //check if action is performable 
 bool UseItem::canPerform() const{
-
     return player->getInventory()->hasItem(item); 
 }

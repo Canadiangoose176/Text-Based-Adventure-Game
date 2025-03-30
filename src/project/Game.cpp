@@ -2,6 +2,7 @@
 // Abstracts
 #include "Action.h"
 #include "Environment.h"
+#include "Item.h"
 
 // Actions
 #include "Explore.h"
@@ -9,9 +10,9 @@
 #include "GrabItem.h"
 #include "Help.h"
 #include "Interact.h"
-#include "UseItem.h"
 #include "Move.h"
 #include "Talk.h"
+//#include "UseItem.h" -- not necessary. ViewInventory handles this
 #include "ViewInventory.h"
 
 // Concrete classes
@@ -20,7 +21,9 @@
 #include "City.h"
 #include "NPC.h"
 
-// Items
+// Concrete Items
+#include "DiePotion.h"
+#include "HealthPotion.h"
 #include "Weapon.h"
 
 #include <iostream>
@@ -44,15 +47,29 @@ Game::~Game() {
 // unique data members/unique methods)
 
 void Game::initializeWorld() {
-    // Create rooms
+    // Create rooms and Room Items. Room actions are added in the initializeRoomActions method
+    // Cave 1
     Environment* cave1 = new Cave("A dark cave", "The walls glisten with moisture", nullptr, nullptr, player);
+    cave1->setContainedItem(new HealthPotion("Small Health Potion", 20));
+    // Cave 2
     Environment* cave2 = new Cave("A dark with a locked door to move forward", "You see the number 40 etched into the cave wall", nullptr, nullptr, player);
+    // Cave 3
     Environment* cave3 = new Cave("A dark cave3", "The walls glisten with moisture3", nullptr, nullptr, player);
+    cave3->setContainedItem(new HealthPotion("Health Potion", 40));
+    // Forest 1
     Environment* forest1 = new Forest("Enchanted forest", "Ancient trees whisper in the wind", nullptr, nullptr, player);
+    forest1->setContainedNPC(new NPC("Elf", "elf message", true, 1));
+    // Foresst 2
     Environment* forest2 = new Forest("Enchanted forest2", "Ancient trees whisper in the wind2", nullptr, nullptr, player);
+    forest2->setContainedNPC(new NPC("Pack of Wolves", "woof", false, 2));
+    forest2->setContainedItem(new Weapon("Elf Bow", 3));
+    // Forest 3
     Environment* forest3 = new Forest("Enchanted forest3", "Ancient trees whisper in the wind3", nullptr, nullptr, player);
+    // City 1
     Environment* city1 = new City("A bustling city", "People hurry by, lost in their own worlds", nullptr, nullptr, player);
+    // City 2
     Environment* city2 = new City("A bustling city2", "People hurry by, lost in their own worlds2", nullptr, nullptr, player);
+    // City 3
     Environment* city3 = new City("A bustling city3", "People hurry by, lost in their own worlds3", nullptr, nullptr, player);
     rooms.push_back(cave1);
     rooms.push_back(cave2);
@@ -63,12 +80,7 @@ void Game::initializeWorld() {
     rooms.push_back(city1);
     rooms.push_back(city2);
     rooms.push_back(city3);
-
-    // Add room contents
-    cave1->setContainedItem(new Weapon("Stick", 1));
-    forest1->setContainedNPC(new NPC("Elf", "elf message", true, 1));
-    forest2->setContainedItem(new Weapon("Elf Bow", 3));
-    forest2->setContainedNPC(new NPC("Pack of Wolves", "woof", false, 2));
+    
     
     player->setEnvironment(cave1); // Set initial environment for player
     initializeRoomActions();
