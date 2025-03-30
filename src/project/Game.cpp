@@ -49,7 +49,7 @@ Game::~Game() {
 void Game::initializeWorld() {
     // Create rooms and Room Items. Room actions are added in the initializeRoomActions method
     // Cave 1
-    Environment* cave1 = new Cave("A dark cave", "The walls glisten with moisture", nullptr, nullptr, player);
+    Environment* cave1 = new Cave("A dark cave", "While you were exploring the cave you found a small health potion", nullptr, nullptr, player);
     cave1->setContainedItem(new HealthPotion("Small Health Potion", 20));
     // Cave 2
     Environment* cave2 = new Cave("A dark with a locked door to move forward", "You see the number 40 etched into the cave wall", nullptr, nullptr, player);

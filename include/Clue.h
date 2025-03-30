@@ -9,6 +9,7 @@ class Clue : public Item {
         std::string hint; //hint when clue is used
 
     public:
+        
         Clue(const std::string& description, const std::string& hint);
         ~Clue() override;
 
