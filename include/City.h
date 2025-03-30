@@ -7,6 +7,8 @@
 #include <vector>
 
 class City : public Environment {
+    private:
+        Player* player;
     public:
     
     City(std::string description,
@@ -17,8 +19,8 @@ class City : public Environment {
 
         ~City();
         //member functions
-        void Enter() const override;
-        void Exit() const override;
+        void Enter() override;
+        void Exit() override;
         //Unique member functions
         void citySmog();
         void factoryRain();

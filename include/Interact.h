@@ -8,9 +8,7 @@ class Interact : public Action {
     private:
         std::string solution;
     public:
-        Interact();//constuctor(needs editing)
-
-        ~Interact();
+        Interact(std::string desc, Player* player, std::string solution);
 
         void perform() override;
         bool canPerform() const override;

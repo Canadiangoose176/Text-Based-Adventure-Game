@@ -7,14 +7,16 @@ Forest::Forest(std::string description,
     std::string exploreDescription,
     Item* item,
     NPC* npc,
-    Player* player): Environment(description, exploreDescription, item, npc), player(player){};
+    Player* player)
+    : Environment(description, exploreDescription, item, npc),
+      player(player){};
 
 Forest::~Forest() {}
 
-void Forest::Enter() const {
+void Forest::Enter() {
     std::cout << std::endl << "You have entered a Forest." << std::endl;
 }
 
-void Forest::Exit() const {
+void Forest::Exit() {
     std::cout << std::endl << "You have exited the Forest." << std::endl;
 }

@@ -16,6 +16,7 @@ private:
     Item* containedItem;
     NPC* containedNPC;
     std::vector<Action*> availableActions;
+    bool canMoveForward = true; // default true
 
 public:
     Environment();
@@ -26,10 +27,11 @@ public:
                 
     virtual ~Environment();
     
-    virtual void Enter() const = 0;
-    virtual void Exit() const = 0;
+    virtual void Enter() = 0;
+    virtual void Exit() = 0;
 
     //Getters
+    bool getCanMoveForward() const { return canMoveForward; }
     std::string getDescription() const;
     std::string getExploreDescription() const { return exploreDescription; }
     const std::vector<Action*>& getActions() const;
@@ -37,6 +39,7 @@ public:
     NPC* getContainedNPC() const { return containedNPC; }
     
     //Setters
+    void setCanMoveForward(bool canMove) { canMoveForward = canMove; }
     void setContainedItem(Item* item) { containedItem = item; }
     void setContainedNPC(NPC* npc) { containedNPC = npc;}
 

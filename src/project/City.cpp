@@ -9,15 +9,17 @@ City::City(std::string description,
     std::string exploreDescription,
     Item* item,
     NPC* npc,
-    Player* player): Environment(description, exploreDescription, item, npc){} Player* player{};
+    Player* player)
+    : Environment(description, exploreDescription, item, npc),
+      player(player) {};
 
 City::~City() {}
 
-void City::Enter() const {
+void City::Enter() {
     std::cout << std::endl << "You have entered a City." << std::endl;
 }
 
-void City::Exit() const {
+void City::Exit() {
     std::cout << std::endl << "You have exited the City." << std::endl;
 }
 

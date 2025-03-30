@@ -12,12 +12,27 @@ Cave::Cave(std::string description,
 
 Cave::~Cave() {}
 
-void Cave::Enter() const {
+
+
+void Cave::Enter() {
     std::cout << std::endl << "You have entered a cave." << std::endl;
+    Cave::totalCollapse();
 }
 
-void Cave::Exit() const {
+void Cave::Exit() {
     std::cout << std::endl << "You have exited the cave." << std::endl;
+}
+
+void Cave::totalCollapse() {
+    std::srand(std::time(0));
+    int randomNum = (std::rand() % 100) + 1; // Random number between 1 and 100
+    if(randomNum >= 6 && randomNum <= 15){
+        Cave::caveIn();
+    }
+    if(randomNum <= 5){
+        player->setHealth(0);
+        std::cout << std::endl << "Womp, womp the cave collapsed and you died. Unlucky :(" << std::endl;
+    }
 }
 
 void Cave::caveIn() {
@@ -25,11 +40,3 @@ void Cave::caveIn() {
     player->setHealth(player->getHealth()-10);
 }
 
-void Cave::totalCollapse() {
-    std::srand(std::time(0));
-    int randomNum = (std::rand() % 99);
-    if(randomNum < 10){
-        player->setHealth(0);
-    }
-    std::cout << std::endl << "Womp, womp the cave collapsed and you died. Unlucky :(" << std::endl;
-}

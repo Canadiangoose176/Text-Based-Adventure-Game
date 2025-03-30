@@ -61,9 +61,9 @@ void Environment::displayAvailableActions() const {
     std::cout << "\n Available actions :\n";
     int count = 0;
     for (const auto& action : availableActions) {
-        //if (action && action->canPerform()) {
+        if (action && action->canPerform()) {
             std::cout << count << ": " << action->getDescription() << std::endl;
-        //}
+        }
         count++;
     }
 }

@@ -1,6 +1,4 @@
 #include "Move.h"
-#include "Game.h"
-
 #include "Player.h"
 #include <string>
 
@@ -16,5 +14,6 @@ void Move::perform(){
 }
 
 bool Move::canPerform() const{
-    return nextEnvironment != nullptr;
+    bool canMove = player->getEnvironment()->getCanMoveForward();
+    return canMove && nextEnvironment != nullptr;
 }

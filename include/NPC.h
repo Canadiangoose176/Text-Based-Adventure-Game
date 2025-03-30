@@ -8,15 +8,15 @@
 class NPC {
 private:
     // Private attributes
-    std::string message;
     std::string description;
+    std::string message;
     bool friendly;
     int strength;
 public:
     // Constructors
     NPC();
-    NPC(std::string message,
-           std::string description,
+    NPC(std::string description,
+           std::string message,
            bool friendly,
            int strength);
     // Member functions

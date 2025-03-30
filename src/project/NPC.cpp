@@ -1,9 +1,9 @@
 #include "NPC.h"
 
-NPC::NPC() : message(""),description(""), friendly(true), strength(1) {} 
+NPC::NPC() : description(""),message(""), friendly(true), strength(1) {} 
 
-NPC::NPC(std::string message, std::string description, bool f, int s)
-    : message(message),description(description), friendly(f), strength(s) {}
+NPC::NPC(std::string description, std::string message, bool f, int s)
+    : description(description),message(message), friendly(f), strength(s) {}
 
 void NPC::setMessage(std::string msg) {
         message = msg;

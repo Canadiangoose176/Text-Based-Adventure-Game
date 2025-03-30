@@ -5,8 +5,11 @@
 
 // Actions
 #include "Explore.h"
+#include "Fight.h"
 #include "GrabItem.h"
 #include "Help.h"
+#include "Interact.h"
+#include "UseItem.h"
 #include "Move.h"
 #include "Talk.h"
 #include "ViewInventory.h"
@@ -43,14 +46,14 @@ Game::~Game() {
 void Game::initializeWorld() {
     // Create rooms
     Environment* cave1 = new Cave("A dark cave", "The walls glisten with moisture", nullptr, nullptr, player);
-    Environment* cave2 = new Cave("A dark cave2", "The walls glisten with moisture2", nullptr, nullptr, player);
+    Environment* cave2 = new Cave("A dark with a locked door to move forward", "You see the number 40 etched into the cave wall", nullptr, nullptr, player);
     Environment* cave3 = new Cave("A dark cave3", "The walls glisten with moisture3", nullptr, nullptr, player);
-    Environment* forest1 = new Forest("Enchanted forest", "Ancient trees whisper in the wind", nullptr, nullptr);
-    Environment* forest2 = new Forest("Enchanted forest2", "Ancient trees whisper in the wind2", nullptr, nullptr);
-    Environment* forest3 = new Forest("Enchanted forest3", "Ancient trees whisper in the wind3", nullptr, nullptr);
-    Environment* city1 = new City("A bustling city", "People hurry by, lost in their own worlds", nullptr, nullptr);
-    Environment* city2 = new City("A bustling city2", "People hurry by, lost in their own worlds2", nullptr, nullptr);
-    Environment* city3 = new City("A bustling city3", "People hurry by, lost in their own worlds3", nullptr, nullptr);
+    Environment* forest1 = new Forest("Enchanted forest", "Ancient trees whisper in the wind", nullptr, nullptr, player);
+    Environment* forest2 = new Forest("Enchanted forest2", "Ancient trees whisper in the wind2", nullptr, nullptr, player);
+    Environment* forest3 = new Forest("Enchanted forest3", "Ancient trees whisper in the wind3", nullptr, nullptr, player);
+    Environment* city1 = new City("A bustling city", "People hurry by, lost in their own worlds", nullptr, nullptr, player);
+    Environment* city2 = new City("A bustling city2", "People hurry by, lost in their own worlds2", nullptr, nullptr, player);
+    Environment* city3 = new City("A bustling city3", "People hurry by, lost in their own worlds3", nullptr, nullptr, player);
     rooms.push_back(cave1);
     rooms.push_back(cave2);
     rooms.push_back(cave3);
@@ -63,7 +66,9 @@ void Game::initializeWorld() {
 
     // Add room contents
     cave1->setContainedItem(new Weapon("Stick", 1));
-    forest1->setContainedNPC(new NPC("Elf", "An ancient being of the forest", true, 1));
+    forest1->setContainedNPC(new NPC("Elf", "elf message", true, 1));
+    forest2->setContainedItem(new Weapon("Elf Bow", 3));
+    forest2->setContainedNPC(new NPC("Pack of Wolves", "woof", false, 2));
     
     player->setEnvironment(cave1); // Set initial environment for player
     initializeRoomActions();
@@ -79,7 +84,12 @@ void Game::initializeRoomActions() {
 
         // Context-sensitive actions
         if (room->getContainedNPC()) {
-            room->addAction(new Talk(player, room->getContainedNPC()));
+            NPC* npc = room->getContainedNPC();
+            if(npc->getFriendly()){
+                room->addAction(new Talk(player, npc));
+            } else {
+                room->addAction(new Fight("Attack the " + npc->getDescription(), player, npc));
+            }
         }
         if (room->getContainedItem()) {
             room->addAction(new GrabItem(player, room->getContainedItem()));
@@ -92,6 +102,11 @@ void Game::initializeRoomActions() {
         }
         roomIndex++;
     }
+
+    // Specific room actions
+    // Cave 2: Simple number puzzle -- solution is in explore description
+    rooms[1]->setCanMoveForward(false);
+    rooms[1]->addAction(new Interact("Enter a number to open the door", player, "40"));
 }
 
 void Game::cleanupRooms() {
@@ -116,10 +131,11 @@ bool Game::moveToNextRoom() {
 
 void Game::playGame(){
     std::cout << "Welcome to the game!" << std::endl;
-    std::cout << "You are currently in: " << rooms[currentRoomIndex]->getDescription() << std::endl;
-    std::cout << "Actions available:" << std::endl;
+    std::cout << "You are in: " << player->getEnvironment()->getDescription() << std::endl;
 
     while (true) {
+        std::cout << "CurrentHP: " << player->getHealth() << std::endl;
+        std::cout << "Current room: " << player->getEnvironment()->getDescription() << std::endl;
         // Display available actions
         player->getEnvironment()->displayAvailableActions();
 
