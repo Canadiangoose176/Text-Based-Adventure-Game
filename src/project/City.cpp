@@ -35,5 +35,5 @@ void City::citySmog(){
 
 void City::factoryRain(){
     std::cout << std::endl << "The cities toxic rain starts pouring it burns your skin, you have taken 5 damage." << std::endl;
-    player->setHealth(player->getHealth()-10);
+    player->setHealth(player->getHealth()-5);
 }
