@@ -13,5 +13,5 @@ int Weapon::getPower() const {
 
 void Weapon::use(Player* player) {
     player->setHealth(player->getHealth()-5);
-    std::cout << "\n Be careful, the blade looks sharp! " << std::endl;
+    std::cout << "\n Be careful, you'll hurt yourself! -5HP" << std::endl;
 }

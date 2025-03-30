@@ -31,6 +31,7 @@ void Fight::perform() {
     }
     if(power >= npc->getStrength()){
         std::cout << "You defeated: " << description << std::endl;
+        std::cout << npc->getMessage() << std::endl;
     }
     
 }
