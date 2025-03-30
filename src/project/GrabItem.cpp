@@ -4,6 +4,8 @@
 GrabItem::GrabItem(Player* p, Item* item)
  : Action("Grab an item", p), item(item) {}
 
+GrabItem::~GrabItem() {}
+
 void GrabItem::perform() {
     if (canPerform()) {
         player->getInventory()->addItem(item);
