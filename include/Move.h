@@ -7,12 +7,11 @@
 
 class Move : public Action {
     private:
-        std::string direction;
         Environment* nextEnvironment; //ptr to next env
     public:
-        Move(Player* p,
-            const std::string& direction,
-            Environment* nextEnv); // construct
+        Move(std::string desc,
+            Player* p,
+            Environment* nextEnv);
 
         void perform() override;
         bool canPerform() const override;

@@ -10,6 +10,13 @@
 #include "UseItem.h"
 
 int main() {
+
+    Game game; // create a game object
+    game.playGame(); // start the game loop
+
+
+
+    /* Commenting these out to test something else -- Jachin
     std::cout << "==== GAME START TEST ====" << std::endl;
 
     // TEST 1: environment creation
@@ -58,7 +65,8 @@ int main() {
 
     delete player; 
     delete cave;
-
+    */
+    
 
     /*std::vector<Environment*> environments = {cave};
     std::vector<NPC*> npcs = {};

@@ -11,7 +11,6 @@ class City : public Environment {
     
     City(std::string description,
         std::string exploreDescription,
-        std::vector<Action*> actions,
         Item* item,
         NPC* npc);
 

@@ -11,7 +11,7 @@
 #include <string> 
 
 class Game {
-    private:
+    public:
         Player* player;
         std::vector<Environment*> rooms; //linear sequence of rooms
         int currentRoomIndex;   //tracks position in vector
@@ -41,6 +41,8 @@ class Game {
 
     //Player Management
     Player* getPlayer() const { return player; }
+
+    void playGame(); // Main game loop
 
 };
 

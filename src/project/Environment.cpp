@@ -5,7 +5,11 @@
 #include <iostream>
 #include <algorithm>
 
-Environment::Environment() : description(""), exploreDescription(""), containedItem(nullptr), containedNPC(nullptr) {}
+Environment::Environment()
+    : description(""),
+      exploreDescription(""),
+      containedItem(nullptr),
+      containedNPC(nullptr) {}
 
 Environment::Environment(std::string description,
                          std::string exploreDescription,
@@ -14,7 +18,8 @@ Environment::Environment(std::string description,
     : description(description),
       exploreDescription(exploreDescription),
       containedItem(item),
-      containedNPC(npc) {}
+      containedNPC(npc),
+      availableActions({}) {}
 
 Environment::~Environment() {
     clearActions();
@@ -54,10 +59,12 @@ void Environment::describe() const{
 
 void Environment::displayAvailableActions() const {
     std::cout << "\n Available actions :\n";
+    int count = 0;
     for (const auto& action : availableActions) {
-        if (action && action->canPerform()) {
-            std::cout << action->getDescription() << std::endl;
-        }
+        //if (action && action->canPerform()) {
+            std::cout << count << ": " << action->getDescription() << std::endl;
+        //}
+        count++;
     }
 }
 

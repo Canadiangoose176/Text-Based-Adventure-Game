@@ -10,14 +10,12 @@
 
 
 class Environment {
-protected:
-    // protected attributes
+private:
     std::string description;
     std::string exploreDescription;
-    std::vector<Action*> availableActions;
-    
     Item* containedItem;
-    NPC* containedNPC; 
+    NPC* containedNPC;
+    std::vector<Action*> availableActions;
 
 public:
     Environment();
@@ -33,6 +31,7 @@ public:
 
     //Getters
     std::string getDescription() const;
+    std::string getExploreDescription() const { return exploreDescription; }
     const std::vector<Action*>& getActions() const;
     Item* getContainedItem() const { return containedItem; }
     NPC* getContainedNPC() const { return containedNPC; }

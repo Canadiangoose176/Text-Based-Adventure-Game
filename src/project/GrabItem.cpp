@@ -9,8 +9,8 @@ GrabItem::~GrabItem() {}
 void GrabItem::perform() {
     if (canPerform()) {
         player->getInventory()->addItem(item);
+        player->getEnvironment()->setContainedItem(nullptr);
     }
-    player->getEnvironment()->setContainedItem(nullptr);
 }
 
 bool GrabItem::canPerform() const {
