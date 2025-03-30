@@ -11,14 +11,17 @@ class City : public Environment {
     
     City(std::string description,
         std::string exploreDescription,
-        std::vector<Action*> actions,
         Item* item,
-        NPC* npc);
+        NPC* npc,
+        Player* player);
 
         ~City();
-
+        //member functions
         void Enter() const override;
         void Exit() const override;
+        //Unique member functions
+        void citySmog();
+        void factoryRain();
 };
 
 #endif
