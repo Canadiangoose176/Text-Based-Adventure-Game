@@ -49,16 +49,19 @@ Game::~Game() {
 void Game::initializeWorld() {
     // Create rooms and Room Items. Room actions are added in the initializeRoomActions method
     // Cave 1
-    Environment* cave1 = new Cave("A dark cave", "While you were exploring the cave you found a small health potion", nullptr, nullptr, player);
+    Environment* cave1 = new Cave("Dark cave", "You found an entrance to a larger opening in the cave and a small health potion", nullptr, nullptr, player);
     cave1->setContainedItem(new HealthPotion("Small Health Potion", 20));
     // Cave 2
-    Environment* cave2 = new Cave("A dark with a locked door to move forward", "You see the number 40 etched into the cave wall", nullptr, nullptr, player);
+    Environment* cave2 = new Cave("Locked cave", "You find a locked door and see the number 40 etched into the cave wall", nullptr, nullptr, player);
     // Cave 3
-    Environment* cave3 = new Cave("A dark cave3", "The walls glisten with moisture3", nullptr, nullptr, player);
+    Environment* cave3 = new Cave("Glimmer Cave", "message that says you see sunlight , find health potion and a golem is in your way to leave", nullptr, nullptr, player);
     cave3->setContainedItem(new HealthPotion("Health Potion", 40));
+    cave3->setContainedNPC(new NPC("A large Golem","To pass me you must solve this riddle : What has to be broken before you can use it?", true,1));
+
     // Forest 1
-    Environment* forest1 = new Forest("Enchanted forest", "Ancient trees whisper in the wind", nullptr, nullptr, player);
-    forest1->setContainedNPC(new NPC("Elf", "elf message", true, 1));
+    Environment* forest1 = new Forest("Enchanted forest", "Message that helps you find a clue", nullptr, nullptr, player);
+    forest1->setContainedNPC(new NPC("Elf", "elf warning about other hostile creatures up ahead", true, 1));
+    //forest1->setContainedNPC(new );
     // Foresst 2
     Environment* forest2 = new Forest("Enchanted forest2", "Ancient trees whisper in the wind2", nullptr, nullptr, player);
     forest2->setContainedNPC(new NPC("Pack of Wolves", "woof", false, 2));
@@ -119,6 +122,10 @@ void Game::initializeRoomActions() {
     // Cave 2: Simple number puzzle -- solution is in explore description
     rooms[1]->setCanMoveForward(false);
     rooms[1]->addAction(new Interact("Enter a number to open the door", player, "40"));
+
+    //Cave 3 talk to npc to solve riddle
+    rooms[2]->setCanMoveForward(false);
+    rooms[2]->addAction(new Interact("Would you like to try the riddle?",player,"stone"));
 }
 
 void Game::cleanupRooms() {
