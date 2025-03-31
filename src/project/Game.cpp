@@ -189,7 +189,6 @@ bool Game::moveToNextRoom() {
 
 void Game::playGame(){
     std::cout << "Welcome to the game!" << std::endl;
-    std::cout << "You are in: " << player->getEnvironment()->getDescription() << std::endl;
 
     while (true) {
         std::cout << "CurrentHP: " << player->getHealth() << std::endl;
@@ -200,11 +199,20 @@ void Game::playGame(){
         // Get user input
         int selection;
         std::cout << "Select an action (or 99 to exit): ";
-        std::cin >> selection;
+        
+        // Check if input is valid
+        if (!(std::cin >> selection)) {
+            // Clear the error state
+            std::cin.clear();
+            // Ignore the rest of the line
+            while (std::cin.get() != '\n');
+            std::cout << "Invalid input. Please enter a number." << std::endl;
+            continue;
+        }
 
         if (selection == 99) {
             break; // Exit the game
-        } else if (selection > -1 && selection < int(player->getEnvironment()->getActions().size())) {
+        } else if (selection >= 0 && selection < int(player->getEnvironment()->getActions().size())) {
             player->getEnvironment()->getActions()[selection]->perform(); // perform the action selected by the user
         } else {
             std::cout << "Invalid selection. Try again." << std::endl;
