@@ -14,20 +14,21 @@ School::School(std::string description,
 School::~School() {}
 
 void School::Enter() {
-    std::cout << std::endl << "You have entered a School." << std::endl;
+    std::cout << std::endl << "You have entered your School" << std::endl;
+    School::s1Method();
 }
 
 void School::Exit() {
-    std::cout << std::endl << "You have exited the School." << std::endl;
+    std::cout << std::endl << "You are not in the school anymore" << std::endl;
+    s2Method();
 }
 
 void School::s1Method(){
-    std::cout << std::endl << "The smog of the School has made you start coughing" << std::endl;
-
+    std::cout << std::endl << "You forgot your lunchkit, you have taken 5 damage" << std::endl;
+    player->setHealth(player->getHealth() - 5);
 }
 
 
 void School::s2Method(){
-    std::cout << std::endl << "The cities toxic rain starts pouring it burns your skin, you have taken 5 damage." << std::endl;
-    player->setHealth(player->getHealth()-5);
+    std::cout << std::endl << "Am I really still here? you ask" << std::endl;
 }

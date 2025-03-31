@@ -14,19 +14,21 @@ Forest::Forest(std::string description,
 Forest::~Forest() {}
 
 void Forest::Enter() {
-    std::cout << std::endl << "You have entered a Forest." << std::endl;
+    std::cout << std::endl << "You enter the Enchanted Forest" << std::endl;
+    s1Method();
 }
 
 void Forest::Exit() {
-    std::cout << std::endl << "You have exited the Forest." << std::endl;
+    std::cout << std::endl << "You leave Enchanted Forest" << std::endl;
+    s2Method();
 }
 
 void Forest::s1Method(){
-    std::cout << std::endl << "The cities toxic rain starts pouring it burns your skin, you have taken 5 damage." << std::endl;
-    player->setHealth(player->getHealth()-5);
+    std::cout << std::endl << "The Enchanted Forest rain has magically healed you" << std::endl;
+    player->setHealth(player->getHealth()+30);
 }
 
 void Forest::s2Method(){
-
-    std::cout << "lol";
+    std::cout << "A magical mosquito bites you" <<std::endl;
+    player->setHealth(player->getHealth()-1);
 }

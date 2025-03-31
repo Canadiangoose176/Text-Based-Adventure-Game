@@ -54,7 +54,7 @@ void Game::initializeWorld() {
     Environment* cave1 = new Cave("Dark cave", "You found an entrance to a larger opening in the cave and a small health potion", nullptr, nullptr, player);
     cave1->setContainedItem(new HealthPotion("Small Health Potion", 20));
     // Cave 2
-    Environment* cave2 = new Cave("Trapped cave", "You see a boulder covering the exit of the cave and see the number 40 etched into the cave wall beside a stone numberpad", nullptr, nullptr, player);
+    Environment* cave2 = new Cave("Bouldered cave", "You see a boulder covering the exit of the cave and see the number 40 etched into the cave wall beside a stone numberpad", nullptr, nullptr, player);
     // Cave 3
     Environment* cave3 = new Cave("Glimmering Cave", "You see sunlight ahead, find a health potion on the ground, but a massive stone golem blocks your exit", nullptr, nullptr, player);
     cave3->setContainedItem(new HealthPotion("Health Potion", 40));

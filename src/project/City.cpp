@@ -17,10 +17,14 @@ City::~City() {}
 
 void City::Enter() {
     std::cout << std::endl << "You have entered a City." << std::endl;
+    City::s1Method();
+    City::s2Method();
 }
 
 void City::Exit() {
     std::cout << std::endl << "You have exited the City." << std::endl;
+    City::s1Method();
+    City::s2Method();
 }
 
 void City::s1Method(){
@@ -37,5 +41,5 @@ void City::s1Method(){
 
 void City::s2Method(){
     std::cout << std::endl << "The cities toxic rain starts pouring it burns your skin, you have taken 5 damage." << std::endl;
-    player->setHealth(player->getHealth()-5);
+    player->setHealth(player->getHealth()-10);
 }
