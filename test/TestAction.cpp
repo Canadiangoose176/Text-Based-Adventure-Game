@@ -7,13 +7,12 @@
 
 class ActionMockPlayer : public Player {
 public:
-    ActionMockPlayer() : Player(nullptr, 100), initialHealth(100) {}
+    explicit ActionMockPlayer() : Player(nullptr, 100), initialHealth(100) {}
     
     int getHealthChanges() const {
         return (initialHealth != getHealth()) ? 1 : 0;
     }
 
-private:
     const int initialHealth;
 };
 
@@ -53,14 +52,14 @@ public:
 
 class ActionTest : public ::testing::Test {
     protected:
-        MockPlayer* player;
+        ActionMockPlayer* player;
         MockEnvironment* env;
         
 
         TestAction* action;
         
         void SetUp() override {
-            player = new MockPlayer();
+            player = new ActionMockPlayer();
             env = new MockEnvironment();
             action = new TestAction(player);
         }

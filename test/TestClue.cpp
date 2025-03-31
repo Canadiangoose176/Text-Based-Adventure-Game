@@ -5,7 +5,7 @@
 
 class ClueMockPlayer : public Player {
     public:
-        MockPlayer() : Player(nullptr, 100) {
+        explicit ClueMockPlayer() : Player(nullptr, 100) {
             healthWasSet = false;
             lastHealthValue = 100;
         }
@@ -26,10 +26,10 @@ class ClueMockPlayer : public Player {
 class TestClue : public ::testing::Test {
     protected:
         Clue* clue;
-        MockPlayer* player;
+        ClueMockPlayer* player;
         
         void SetUp() override {
-            player = new MockPlayer();
+            player = new ClueMockPlayer();
             clue = new Clue("Mystery Note", "The treasure is under the oak tree");
         }
         
