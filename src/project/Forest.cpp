@@ -5,10 +5,8 @@
 
 Forest::Forest(std::string description,
     std::string exploreDescription,
-    Item* item,
-    NPC* npc,
     Player* player)
-    : Environment(description, exploreDescription, item, npc),
+    : Environment(description, exploreDescription, nullptr, nullptr),
       player(player){};
 
 Forest::~Forest() {}
@@ -25,7 +23,10 @@ void Forest::Exit() {
 
 void Forest::s1Method(){
     std::cout << std::endl << "The Enchanted Forest rain has magically healed you" << std::endl;
-    player->setHealth(player->getHealth()+30);
+    player->setHealth(player->getHealth()+10);
+    if(player->getHealth() < 30){
+        player->setHealth(50);
+    }
 }
 
 void Forest::s2Method(){

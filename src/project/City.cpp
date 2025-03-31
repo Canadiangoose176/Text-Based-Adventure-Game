@@ -7,10 +7,8 @@
 
 City::City(std::string description,
     std::string exploreDescription,
-    Item* item,
-    NPC* npc,
     Player* player)
-    : Environment(description, exploreDescription, item, npc),
+    : Environment(description, exploreDescription, nullptr, nullptr),
       player(player) {};
 
 City::~City() {}
@@ -23,8 +21,8 @@ void City::Enter() {
 
 void City::Exit() {
     std::cout << std::endl << "You have exited the City." << std::endl;
-    City::s1Method();
-    City::s2Method();
+    //City::s1Method();
+    //City::s2Method();
 }
 
 void City::s1Method(){

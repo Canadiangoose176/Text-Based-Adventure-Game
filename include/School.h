@@ -14,8 +14,6 @@ class School : public Environment {
     
     School(std::string description,
         std::string exploreDescription,
-        Item* item,
-        NPC* npc,
         Player* player);
         
         ~School();

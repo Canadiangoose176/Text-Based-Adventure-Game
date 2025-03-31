@@ -10,6 +10,6 @@ void Help::perform(){
 }
 
 bool Help::canPerform() const{
-    //teh player can always request help
+    //the player can always request help
     return true;
 }

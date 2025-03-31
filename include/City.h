@@ -13,8 +13,6 @@ class City : public Environment {
     
     City(std::string description,
         std::string exploreDescription,
-        Item* item,
-        NPC* npc,
         Player* player);
 
         ~City();

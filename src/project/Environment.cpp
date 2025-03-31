@@ -45,7 +45,11 @@ void Environment::removeAction(const std::string& actionName) {
     availableActions.erase(
         std::remove_if(availableActions.begin(), availableActions.end(),
             [&actionName](Action* a) {
-                return a && a-> getDescription() == actionName;
+                if (a && a->getDescription() == actionName) {
+                    delete a;
+                    return true;
+                }
+                return false;
             }),
         availableActions.end());
 }
@@ -58,7 +62,7 @@ void Environment::describe() const{
 }
 
 void Environment::displayAvailableActions() const {
-    std::cout << "\n Available actions :\n";
+    std::cout << "\nAvailable actions :\n";
     int count = 0;
     for (const auto& action : availableActions) {
         if (action && action->canPerform()) {
@@ -73,4 +77,11 @@ void Environment::clearActions() {
         delete action;
     }
     availableActions.clear();
-}  
+}
+
+void Environment::setContainedNPC(NPC* npc) {
+    if (containedNPC) {
+        delete containedNPC; // delete the old NPC if it exists
+    }
+    containedNPC = npc;
+}

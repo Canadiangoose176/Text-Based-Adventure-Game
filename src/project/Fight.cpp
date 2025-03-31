@@ -35,6 +35,7 @@ void Fight::perform() {
         std::cout << npc->getMessage() << std::endl;
         player->getEnvironment()->setCanMoveForward(true);
         player->setHealth(player->getHealth() - npc->getStrength());
+        player->getEnvironment()->setContainedNPC(nullptr);
+        player->getEnvironment()->removeAction(description);
     }
-    
 }

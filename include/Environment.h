@@ -41,7 +41,7 @@ public:
     //Setters
     void setCanMoveForward(bool canMove) { canMoveForward = canMove; }
     void setContainedItem(Item* item) { containedItem = item; }
-    void setContainedNPC(NPC* npc) { containedNPC = npc;}
+    void setContainedNPC(NPC* npc);
 
     // Action Management
     void addAction(Action* a);

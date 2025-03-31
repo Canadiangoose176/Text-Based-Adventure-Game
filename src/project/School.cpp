@@ -5,10 +5,8 @@
 
 School::School(std::string description,
     std::string exploreDescription,
-    Item* item,
-    NPC* npc,
     Player* player)
-    : Environment(description, exploreDescription, item, npc),
+    : Environment(description, exploreDescription, nullptr, nullptr),
       player(player){};
 
 School::~School() {}

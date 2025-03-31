@@ -6,9 +6,7 @@
 
 Cave::Cave(std::string description,
     std::string exploreDescription,
-    Item* item,
-    NPC* npc,
-    Player* player): Environment(description, exploreDescription, item, npc), player(player){};
+    Player* player): Environment(description, exploreDescription, nullptr, nullptr), player(player){};
 
 Cave::~Cave() {}
 

@@ -14,8 +14,6 @@ class Forest : public Environment {
     
     Forest(std::string description,
         std::string exploreDescription,
-        Item* item,
-        NPC* npc,
         Player* player);
         
         ~Forest();
