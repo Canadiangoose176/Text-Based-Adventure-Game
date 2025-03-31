@@ -23,7 +23,7 @@ void City::Exit() {
     std::cout << std::endl << "You have exited the City." << std::endl;
 }
 
-void City::citySmog(){
+void City::s1Method(){
     std::cout << std::endl << "The smog of the city has made you start coughing" << std::endl;
     int seconds = 30;
     while (seconds >= 1) {
@@ -35,9 +35,7 @@ void City::citySmog(){
     }
 }
 
-void City::factoryRain(){
+void City::s2Method(){
     std::cout << std::endl << "The cities toxic rain starts pouring it burns your skin, you have taken 5 damage." << std::endl;
     player->setHealth(player->getHealth()-5);
 }
-
-//get hit by a car and lose lots of hp

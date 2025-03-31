@@ -52,7 +52,9 @@ public:
     void describe() const;
     void displayAvailableActions() const;
 
-    
+    //unique concrete methods
+    virtual void s1Method() = 0;
+    virtual void s2Method() = 0;
 };
 
 #endif

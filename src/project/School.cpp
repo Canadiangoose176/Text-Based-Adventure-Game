@@ -20,3 +20,14 @@ void School::Enter() {
 void School::Exit() {
     std::cout << std::endl << "You have exited the School." << std::endl;
 }
+
+void School::s1Method(){
+    std::cout << std::endl << "The smog of the School has made you start coughing" << std::endl;
+
+}
+
+
+void School::s2Method(){
+    std::cout << std::endl << "The cities toxic rain starts pouring it burns your skin, you have taken 5 damage." << std::endl;
+    player->setHealth(player->getHealth()-5);
+}

@@ -22,8 +22,8 @@ class City : public Environment {
         void Enter() override;
         void Exit() override;
         //Unique member functions
-        void citySmog();
-        void factoryRain();
+        void s1Method() override;
+        void s2Method() override;
 };
 
 #endif

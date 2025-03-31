@@ -24,8 +24,8 @@ class Cave : public Environment {
         void Enter() override;
         void Exit() override;
     // Unique member functions
-        void caveIn();
-        void totalCollapse();
+    void s1Method() override;
+    void s2Method() override;
 };
 
 #endif

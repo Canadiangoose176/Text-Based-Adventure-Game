@@ -23,6 +23,8 @@ class School : public Environment {
         void Enter() override;
         void Exit() override;
         //unique member functions 
+        void s1Method() override;
+        void s2Method() override;
         
 };
 

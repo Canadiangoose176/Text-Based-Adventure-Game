@@ -78,14 +78,14 @@ void Game::initializeWorld() {
     Environment* city1 = new City("Ironwood Border", "You find a ripped note with what seems to be a house code", nullptr, nullptr, player);
     city1->setContainedItem(new Clue("This seems to be the other half of the note you picked up","..384"));
     // City 2
-    Environment* city2 = new City("Flicker Alley", "You spot a familiar face in the shadows and they approach you", nullptr, nullptr, player);
+    Environment* city2 = new City("Flicker Alley", "You spot a familiar face in the shadows and they approach you. You also find what seems to be a health potion", nullptr, nullptr, player);
     city2->setContainedNPC(new NPC("????","Remember to explore again if you forgot anything, and don't drink anything around here.", true,1));
     city2->setContainedItem(new DiePotion("It looks like a health potion?"));
     // City 3
     Environment* city3 = new City("Your House??", "As you walk up the stairs to your front door you see a keypad", nullptr, nullptr, player);
     // SCHOOL
     Environment* school1 = new School("With a loud bang, the teachers voice snapped him awake,", "You groggily move your head around but then your teacher yells at you", nullptr, nullptr, player);
-    school1->setContainedNPC(new NPC("Teacher", "Your teacher says Jachin whats 10*12?", true, 10)); //cl
+    school1->setContainedNPC(new NPC("Answer teacher", "Your teacher says Jachin whats 10*12?", true, 10)); //cl
     // FINAL ROOM - GROUNDHOG DAY
     Environment* cave4 = new Cave("You awake in the same dark ominous cave", "A sinking feeling fills you as the harsh reality sets in—you never actually left." , nullptr, nullptr, player);
     cave4->setContainedItem(new Clue("A peice of paper from a childs schoolbook", "YOU WON THE GAME"));
