@@ -2,10 +2,12 @@
 #include <algorithm> 
 
 void Inventory::addItem(Item* item) { //add item
+    if (!item) return;  // Reject nullptr
     items.push_back(item);
 }
 
 void Inventory::removeItem(Item* item) {
+    if (!item) return;  // Skip nullptr
     auto it = std::find(items.begin(), items.end(), item);
     if (it != items.end()) {
         delete *it;
