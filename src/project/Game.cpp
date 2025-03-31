@@ -54,49 +54,43 @@ void Game::initializeWorld() {
     Environment* cave1 = new Cave("Dark cave", "You found an entrance to a larger opening in the cave and a small health potion", nullptr, nullptr, player);
     cave1->setContainedItem(new HealthPotion("Small Health Potion", 20));
     // Cave 2
-    Environment* cave2 = new Cave("Locked cave", "You find a locked door and see the number 40 etched into the cave wall", nullptr, nullptr, player);
+    Environment* cave2 = new Cave("Locked cave", "You see a boulder covering the exit of the cave and see the number 40 etched into the cave wall beside a stone numberpad", nullptr, nullptr, player);
     // Cave 3
-    Environment* cave3 = new Cave("Glimmer Cave", "message that says you see sunlight , find health potion and a golem is in your way to leave", nullptr, nullptr, player);
+    Environment* cave3 = new Cave("Glimmering Cave", "You see sunlight ahead, find a health potion on the ground, but a massive stone golem blocks your exit", nullptr, nullptr, player);
     cave3->setContainedItem(new HealthPotion("Health Potion", 40));
     cave3->setContainedNPC(new NPC("A large Golem","To pass me you must solve this riddle : What has to be broken before you can use it?", true,1));
-
     // Forest 1
-    Environment* forest1 = new Forest("Enchanted forest", "Message that helps you find a clue and weapon", nullptr, nullptr, player);
-    forest1->setContainedNPC(new NPC("Elf", "elf warning about other hostile creatures up ahead", true, 1));
-    forest1->setContainedItem(new Clue("A ripped peice of paper with the password to what seems to be a house code","529.."));
+    Environment* forest1 = new Forest("Enchanted Forest", "As you venture deeper into the Enchanted Forest,you see a beautiful elf and uncover a gleaming bow", nullptr, nullptr, player);
+    forest1->setContainedNPC(new NPC("Elf", "An elf warns, 'Beware, hostile creatures lurk ahead", true, 1));
     forest1->setContainedItem(new Weapon("Elf Bow", 3));
     // Foresst 2
-    Environment* forest2 = new Forest("Enchanted forest2", "Message that says wolfs stand in yor way", nullptr, nullptr, player);
-    forest2->setContainedNPC(new NPC("Pack of Wolves", "woof", false, 2));
+    Environment* forest2 = new Forest("Moonlit Clearing", "Wolves emerge from the shadows, snarling, standing between you and the path ahead", nullptr, nullptr, player);
+    forest2->setContainedNPC(new NPC("Pack of Wolves", "WOOF WOOF", false, 2));
     // Forest 3
-    Environment* forest3 = new Forest("Enchanted forest3", "Ancient trees whisper in the wind3", nullptr, nullptr, player);
-    forest3->setContainedNPC(new NPC("Farmer", "Tells him to explore to find a sword before he fights ", true, 1));
-    forest3->setContainedItem(new Weapon("Rsty Longsword",11));
+    Environment* forest3 = new Forest("Twinklebrook Grove", "Fairies dance between the trees, their glowing wings shimmering in the moonlight.", nullptr, nullptr, player);
+    forest3->setContainedNPC(new NPC("Fairy", "he fairy tells you, 'Explore ahead to find a sword before you face the beast", true, 1));
+    forest3->setContainedItem(new Weapon("Rusty Longsword",11));
     // Forest 4
-    Environment* forest4 = new Forest("Forest4", "messag that says you must kill a leaf beast ", nullptr, nullptr, player);
-    forest4->setContainedNPC(new NPC("The Leafbeat", "", false, 10)); //cl
-
+    Environment* forest4 = new Forest("Shrouded Thicket", "Defeat the Leaf Beast to pass and find a torn, important clue", nullptr, nullptr, player);
+    forest4->setContainedNPC(new NPC("The Leafbeast", "RAHHHH", false, 10));
+    forest4->setContainedItem(new Clue("A ripped peice of paper with the password to what seems to be a house code","529.."));
     // City 1
-    Environment* city1 = new City("CI1 - describe entrance to city", "describe finding the clue", nullptr, nullptr, player);
+    Environment* city1 = new City("Ironwood Border", "You find a ripped note with what seems to be a house code", nullptr, nullptr, player);
     city1->setContainedItem(new Clue("This seems to be the other half of the note you picked up","..384"));
-
     // City 2
-    
-    Environment* city2 = new City("CI2-describe a sketchy neighbourhood", "People hurry by, lost in their own worlds2", nullptr, nullptr, player);
-    city2->setContainedNPC(new NPC("Describe someone that recognizes you ","reminder to go back and explore in case u missed clue and dont drink anything around here", true,1));
+    Environment* city2 = new City("Flicker Alley", "You spot a familiar face in the shadows and they approach you", nullptr, nullptr, player);
+    city2->setContainedNPC(new NPC("????","Remember to explore again if you forgot anything, and don't drink anything around here.", true,1));
     city2->setContainedItem(new DiePotion("It looks like a health potion?"));
-
     // City 3
-
-    Environment* city3 = new City("CI3- describe a inside of your room", "beside your bed there is a health potion", nullptr, nullptr, player);
-    city3->setContainedItem(new HealthPotion("Small Health Potion", 20));
+    Environment* city3 = new City("Your House??", "As you walk up the stairs to your front door you see a keypad", nullptr, nullptr, player);
     // SCHOOL
-    Environment* school1 = new School("S3 describe a kid who woke up i the middle of class", "You groggily move your head around but then your teacher yells at you", nullptr, nullptr, player);
-    school1->setContainedNPC(new NPC("Teacher", "", false, 10)); //cl
+    Environment* school1 = new School("With a loud bang, the teachers voice snapped him awake,", "You groggily move your head around but then your teacher yells at you", nullptr, nullptr, player);
+    school1->setContainedNPC(new NPC("Teacher", "Your teacher says Jachin whats 10*12?", true, 10)); //cl
 
 
     // FINAL ROOM - GROUNDHOG DAY
-    Environment* cave4 = new Cave("S3 describe a kid who woke up i the middle of class", "You groggily move your head around but then your teacher yells at you", nullptr, nullptr, player);
+    Environment* cave4 = new Cave("You awake in the same dark ominous cave", "A sinking feeling fills you as the harsh reality sets in—you never actually left." , nullptr, nullptr, player);
+    cave4->setContainedItem(new Clue("A peice of paper from a childs schoolbook", "YOU WON THE GAME"));
 
     //Enviroment* city4 = new City("message FINAL ROOM _ WAKE UP ROOM", "message describes kids bedroom", nullptr, nullptr, player);
     rooms.push_back(cave1);
@@ -113,7 +107,7 @@ void Game::initializeWorld() {
     rooms.push_back(cave4);
     
     
-    player->setEnvironment(cave1); // Set initial environment for player
+    player->setEnvironment(school1); // Set initial environment for player
     initializeRoomActions();
 }
 
@@ -158,9 +152,13 @@ void Game::initializeRoomActions() {
     rooms[4]->setCanMoveForward(false);
     // Forest 4 defeat leaf beast 
     rooms[6]->setCanMoveForward(false);
-    //School 
+    //School
+    rooms[9]->setCanMoveForward(false);
+    rooms[9]->addAction(new Interact("Door Keypad",player,"529384"));
+
     rooms[10]->setCanMoveForward(false);
-    rooms[10]->addAction(new Interact("Jachin whats 10*12",player,"120"));
+
+    rooms[10]->addAction(new Interact("Teacher",player,"120"));
     //Cave again - want to make a trippy dream loop
     rooms[11]->setCanMoveForward(false);
 
