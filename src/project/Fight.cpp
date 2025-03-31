@@ -29,9 +29,12 @@ void Fight::perform() {
         std::cout << "Too Weak! You died to: " << description << std::endl;
         player->setHealth(0);
     }
+    // if player wins fight
     if(power >= npc->getStrength()){
         std::cout << "You defeated: " << description << std::endl;
         std::cout << npc->getMessage() << std::endl;
+        player->getEnvironment()->setCanMoveForward(true);
+        player->setHealth(player->getHealth() - npc->getStrength());
     }
     
 }

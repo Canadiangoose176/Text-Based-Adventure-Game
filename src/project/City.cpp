@@ -39,3 +39,5 @@ void City::factoryRain(){
     std::cout << std::endl << "The cities toxic rain starts pouring it burns your skin, you have taken 5 damage." << std::endl;
     player->setHealth(player->getHealth()-5);
 }
+
+//get hit by a car and lose lots of hp
