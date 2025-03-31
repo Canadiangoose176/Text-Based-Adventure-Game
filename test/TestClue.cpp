@@ -3,7 +3,7 @@
 #include <gtest/gtest.h>
 #include <memory>
 
-class MockPlayer : public Player {
+class ClueMockPlayer : public Player {
     public:
         MockPlayer() : Player(nullptr, 100) {
             healthWasSet = false;
@@ -46,7 +46,7 @@ TEST_F(TestClue, ConstructorSetsNameAndHint) {
 
 TEST_F(TestClue, UseOutputsHint) {
     player->lastHealthValue = player->getHealth();
-    
+
     testing::internal::CaptureStdout();
     clue->use(player);
     std::string output = testing::internal::GetCapturedStdout();

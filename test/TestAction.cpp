@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 #include <memory>
 
-class MockPlayer : public Player {
+class ActionMockPlayer : public Player {
 public:
     MockPlayer() : Player(nullptr, 100), initialHealth(getHealth()) {}
     
@@ -38,7 +38,7 @@ public:
 
 class TestAction : public Action {
 public:
-    TestAction(Player* p) : Action("Test Action", p) {}
+    explicit TestAction(Player* p) : Action("Test Action", p) {}
     
     void perform() override {
         if (player) {

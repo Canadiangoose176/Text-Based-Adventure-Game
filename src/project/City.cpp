@@ -27,7 +27,7 @@ void City::Exit() {
 
 void City::s1Method(){
     std::cout << std::endl << "The smog of the city has made you start coughing" << std::endl;
-    int seconds = 30;
+    int seconds = 10;
     while (seconds >= 1) {
         std::this_thread::sleep_for(std::chrono::seconds(1));
         if(seconds % 5){

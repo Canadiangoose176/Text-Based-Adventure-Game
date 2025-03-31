@@ -14,7 +14,7 @@ public:
 class TestableItem : public Item {
 public:
     TestableItem() : Item() {}
-    TestableItem(const std::string& desc) : Item(desc) {}
+    explicit TestableItem(const std::string& desc) : Item(desc) {}
     
     bool used = false;
     Player* lastUsedOn = nullptr;

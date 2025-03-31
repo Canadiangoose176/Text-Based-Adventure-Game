@@ -6,7 +6,7 @@
 class MockItem : public Item {
     public:
         MockItem() : Item("MockItem") {}
-        MockItem(const std::string& desc) : Item(desc) {}
+        explicit MockItem(const std::string& desc) : Item(desc) {}
     
         void use(Player* /*target*/) override {}  // Commented parameter name
     };
