@@ -7,6 +7,11 @@
 ViewInventory::ViewInventory(Player* p) : Action("view inventory", p){}
 
 void ViewInventory::perform() {
+    if(!player){
+        std::cout << " No player available." <<std::endl;
+        return;
+    }
+
     Inventory* inventory = player->getInventory(); 
 
     const std::vector<Item*>& items = inventory->getItems(); //get list of items
@@ -14,7 +19,7 @@ void ViewInventory::perform() {
     std::cout << "==== Inventory ====" << std:: endl;
     
     if (items.empty()) {
-        std::cout << "Your inventroy is empty." << std::endl;
+        std::cout << "Your inventory is empty." << std::endl;
     } else {
         int count = 0;
         for (Item* item : items) {

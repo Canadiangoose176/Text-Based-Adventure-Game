@@ -26,7 +26,7 @@ class TestClue : public ::testing::Test {
     protected:
         Clue* clue;
         ClueMockPlayer* player;
-        /*
+        
         void SetUp() override {
             player = new ClueMockPlayer();
             clue = new Clue("Mystery Note", "The treasure is under the oak tree");
@@ -34,7 +34,7 @@ class TestClue : public ::testing::Test {
         
         void TearDown() override {
         }
-        */
+        
     };      
         
 TEST_F(TestClue, ConstructorSetsNameAndHint) {

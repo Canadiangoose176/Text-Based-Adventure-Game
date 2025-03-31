@@ -57,7 +57,7 @@ class ActionTest : public ::testing::Test {
         
 
         TestAction* action;
-        /*
+        
         void SetUp() override {
             player = new ActionMockPlayer();
             env = new MockEnvironment();
@@ -76,8 +76,8 @@ class ActionTest : public ::testing::Test {
             player = nullptr;
             action = nullptr;
         }
-    };
-    */
+};
+
 
 TEST_F(ActionTest, ConstructorSetsDescriptionAndPlayer) {
     EXPECT_EQ(action->getDescription(), "Test Action");
