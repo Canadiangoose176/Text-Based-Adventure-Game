@@ -10,7 +10,9 @@ Clue::~Clue() {}
 //Read the clue
 void Clue::use(Player* player){
     std::cout << getHint() << std::endl;
+    if(player){ // add null check
     player->setHealth(player->getHealth());
+    }
 }
 
 std::string Clue::getHint() const{
