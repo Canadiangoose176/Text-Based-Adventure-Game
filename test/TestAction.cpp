@@ -7,7 +7,7 @@
 
 class ActionMockPlayer : public Player {
 public:
-    MockPlayer() : Player(nullptr, 100), initialHealth(getHealth()) {}
+    ActionMockPlayer() : Player(nullptr, 100), initialHealth(100) {}
     
     int getHealthChanges() const {
         return (initialHealth != getHealth()) ? 1 : 0;
@@ -72,6 +72,10 @@ class ActionTest : public ::testing::Test {
             }
             delete env; 
             delete player;
+
+            env = nullptr;
+            player = nullptr;
+            action = nullptr;
         }
     };
     
