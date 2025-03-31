@@ -54,7 +54,7 @@ void Game::initializeWorld() {
     Environment* cave1 = new Cave("Dark cave", "You found an entrance to a larger opening in the cave and a small health potion", nullptr, nullptr, player);
     cave1->setContainedItem(new HealthPotion("Small Health Potion", 20));
     // Cave 2
-    Environment* cave2 = new Cave("Locked cave", "You see a boulder covering the exit of the cave and see the number 40 etched into the cave wall beside a stone numberpad", nullptr, nullptr, player);
+    Environment* cave2 = new Cave("Trapped cave", "You see a boulder covering the exit of the cave and see the number 40 etched into the cave wall beside a stone numberpad", nullptr, nullptr, player);
     // Cave 3
     Environment* cave3 = new Cave("Glimmering Cave", "You see sunlight ahead, find a health potion on the ground, but a massive stone golem blocks your exit", nullptr, nullptr, player);
     cave3->setContainedItem(new HealthPotion("Health Potion", 40));
@@ -86,12 +86,9 @@ void Game::initializeWorld() {
     // SCHOOL
     Environment* school1 = new School("With a loud bang, the teachers voice snapped him awake,", "You groggily move your head around but then your teacher yells at you", nullptr, nullptr, player);
     school1->setContainedNPC(new NPC("Teacher", "Your teacher says Jachin whats 10*12?", true, 10)); //cl
-
-
     // FINAL ROOM - GROUNDHOG DAY
     Environment* cave4 = new Cave("You awake in the same dark ominous cave", "A sinking feeling fills you as the harsh reality sets in—you never actually left." , nullptr, nullptr, player);
     cave4->setContainedItem(new Clue("A peice of paper from a childs schoolbook", "YOU WON THE GAME"));
-
     //Enviroment* city4 = new City("message FINAL ROOM _ WAKE UP ROOM", "message describes kids bedroom", nullptr, nullptr, player);
     rooms.push_back(cave1);
     rooms.push_back(cave2);
@@ -107,7 +104,7 @@ void Game::initializeWorld() {
     rooms.push_back(cave4);
     
     
-    player->setEnvironment(school1); // Set initial environment for player
+    player->setEnvironment(cave1); // Set initial environment for player
     initializeRoomActions();
 }
 
@@ -152,17 +149,14 @@ void Game::initializeRoomActions() {
     rooms[4]->setCanMoveForward(false);
     // Forest 4 defeat leaf beast 
     rooms[6]->setCanMoveForward(false);
-    //School
+    //House before being woken up
     rooms[9]->setCanMoveForward(false);
     rooms[9]->addAction(new Interact("Door Keypad",player,"529384"));
-
+    //School
     rooms[10]->setCanMoveForward(false);
-
     rooms[10]->addAction(new Interact("Teacher",player,"120"));
     //Cave again - want to make a trippy dream loop
     rooms[11]->setCanMoveForward(false);
-
-
 }
 
 void Game::cleanupRooms() {
