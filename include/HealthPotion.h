@@ -13,7 +13,6 @@ class HealthPotion : public Item {
         ~HealthPotion() override;
 
         void use(Player* target) override;
-
 };
 
 #endif

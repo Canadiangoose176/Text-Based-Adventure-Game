@@ -9,13 +9,13 @@ class Clue : public Item {
         std::string hint; //hint when clue is used
 
     public:
-        
-        Clue(const std::string& description, const std::string& hint);
+
+        Clue(const std::string& cluename, const std::string& hint);
         ~Clue() override;
 
-        void use() override;
+        void use(Player* player) override;
 
-        std:: string getHint() const; //getter for hint
+        std::string getHint()const; //getter for hint
 };
 
 #endif

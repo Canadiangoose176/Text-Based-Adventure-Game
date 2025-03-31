@@ -1,13 +1,18 @@
-/*#include "Clue.h"
+#include "Clue.h"
+#include "Player.h"
+#include <iostream>
 
-Clue::Clue(const std::string&description, const std::string&hint) : description{}, hint {}
+
+Clue::Clue(const std::string&cluename, const std::string&hint) : Item(cluename), hint(hint){}
 
 Clue::~Clue() {}
+
 //Read the clue
-void Clue::use(){
-    std::string getHint();
+void Clue::use(Player* player){
+    std::cout << getHint() << std::endl;
+    player->getInventory()->removeItem(this);
 }
 
-std::string getHint() const{
+std::string Clue::getHint() const{
     return hint;
-}*/
+}
