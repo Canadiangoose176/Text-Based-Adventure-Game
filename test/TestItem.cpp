@@ -4,10 +4,10 @@
 #include <memory>
 
 // Mock Player for testing
-class MockPlayer : public Player {
+class ItemMockPlayer : public Player {
 public:
-    MockPlayer() : Player(nullptr, 100) {} // Assuming Player has this constructor
-    void mockEffect() {} // For testing item effects
+    ItemMockPlayer() : Player(nullptr, 100) {} // Assuming Player has this constructor
+    //void mockEffect() {} // For testing item effects
 };
 
 // Concrete testable Item
@@ -30,12 +30,12 @@ class ItemTest : public ::testing::Test {
 protected:
     TestableItem* basicItem;
     TestableItem* namedItem;
-    MockPlayer* player;
+    ItemMockPlayer* player;
 
     void SetUp() override {
         basicItem = new TestableItem();
         namedItem = new TestableItem("Health Potion");
-        player = new MockPlayer();
+        player = new ItemMockPlayer();
     }
 
     void TearDown() override {

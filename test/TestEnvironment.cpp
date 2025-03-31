@@ -16,11 +16,11 @@ class MockAction : public Action {
         bool canPerform() const override { return canPerformValue; }
     };
     
-    class MockItem : public Item {
+    class EnvMockItem : public Item {
     public:
         bool used = false;
         Player* lastUsedOn = nullptr;
-        MockItem() : Item("Mock Item") {}
+        EnvMockItem() : Item("Mock Item") {}
         void use(Player* target) override { 
             used = true; 
             lastUsedOn = target;  
@@ -85,7 +85,7 @@ TEST_F(EnvironmentTest, ClearActionsRemovesAllActions) {
 }
 
 TEST_F(EnvironmentTest, SetContainedItemUpdatesItem) {
-    MockItem* item = new MockItem();
+    EnvMockItem* item = new EnvMockItem();
     env->setContainedItem(item);
     EXPECT_EQ(env->getContainedItem(), item);
     EXPECT_EQ(env->getContainedItem()->getDescription(), "Mock Item");

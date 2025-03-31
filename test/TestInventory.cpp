@@ -3,10 +3,10 @@
 #include "Player.h"
 #include "gtest/gtest.h"
 
-class MockItem : public Item {
+class InvMockItem : public Item {
     public:
-        MockItem() : Item("MockItem") {}
-        explicit MockItem(const std::string& desc) : Item(desc) {}
+        InvMockItem() : Item("InvMockItem") {}
+        explicit InvMockItem(const std::string& desc) : Item(desc) {}
     
         void use(Player* /*target*/) override {}  // Commented parameter name
     };
@@ -14,12 +14,12 @@ class MockItem : public Item {
 class InventoryTest : public ::testing::Test {
 protected:
     Inventory inv;
-    MockItem* item1;
-    MockItem* item2;
+    InvMockItem* item1;
+    InvMockItem* item2;
 
     void SetUp() override {
-        item1 = new MockItem("Sword");
-        item2 = new MockItem("Potion");
+        item1 = new InvMockItem("Sword");
+        item2 = new InvMockItem("Potion");
     }
 
     void TearDown() {
@@ -67,7 +67,7 @@ TEST_F(InventoryTest, RemoveItemDeletesItem) {
 
 TEST_F(InventoryTest, RemoveNonExistentItemDoesNothing) {
     inv.addItem(item1);
-    MockItem* unusedItem = new MockItem("Unused");
+    InvMockItem* unusedItem = new InvMockItem("Unused");
     inv.removeItem(unusedItem); // Shouldn't affect inventory
     delete unusedItem;
     EXPECT_EQ(inv.size(), 1);
@@ -136,7 +136,7 @@ TEST_F(InventoryTest, RemoveItemDeletesOnlyOnce) {
 }
 
 TEST_F(InventoryTest, RemoveNonExistentItemIsSafe) {
-    MockItem* externalItem = new MockItem("External");
+    InvMockItem* externalItem = new InvMockItem("External");
     inv.removeItem(externalItem);  // Should not crash
     delete externalItem;  // Clean up our own item
 }
