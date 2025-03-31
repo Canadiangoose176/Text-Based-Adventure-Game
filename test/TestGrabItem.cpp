@@ -5,16 +5,15 @@
 #include <gtest/gtest.h>
 #include <memory>
 
-// Mock Item for testing
+
 class GrabMockItem : public Item {
 public:
     GrabMockItem(std::string desc = "Test Item") : Item(desc) {}
-    void use(Player* /*target) override {
-        // Mock implementation
+    void use(Player* target) override {
+
     }
 };
 
-// Mock Environment for testing
 class GrabMockEnvironment : public Environment {
 public:
     GrabMockEnvironment(Item* item = nullptr) 
@@ -65,6 +64,7 @@ TEST_F(GrabItemTest, ConstructorInitializesProperly) {
     EXPECT_FALSE(grab2.canPerform());
 }
 
+
 TEST_F(GrabItemTest, PerformSafetyChecks) {
     // Test with null environment
     player->setEnvironment(nullptr);
@@ -98,6 +98,9 @@ TEST_F(GrabItemTest, PerformAddsItemToInventory) {
     
     // Verify item was removed from environment
     EXPECT_EQ(player->getEnvironment()->getContainedItem(), nullptr);
+    
+    // Verify item is still valid
+    EXPECT_NO_THROW(player->getInventory()->getItems()[0]->getDescription());
 }
 
 TEST_F(GrabItemTest, PerformDoesNothingWhenCannotPerform) {
