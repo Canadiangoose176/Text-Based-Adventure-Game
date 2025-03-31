@@ -15,7 +15,7 @@ public:
     // Constructors
     Player();
     Player(Environment* environment, int currentHP);
-    ~Player();
+    virtual ~Player();
 
     Inventory* getInventory(); // non-const version
     const Inventory* getInventory() const; // const version 
@@ -24,7 +24,7 @@ public:
     void setEnvironment(Environment* environment);
     
     int getHealth() const;
-    void setHealth(int newHP);
+    virtual void setHealth(int newHP);
     bool isAlive() const;
 };
 

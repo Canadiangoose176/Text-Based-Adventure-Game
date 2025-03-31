@@ -10,12 +10,11 @@ class ClueMockPlayer : public Player {
             lastHealthValue = 100;
         }
         
-        // Track method calls
         bool healthWasSet;
         int lastHealthValue;
         
-        void setHealth(int newHP) {
-            lastHealthValue = newHP;  // Record before calling base
+        void setHealth(int newHP) override {
+            lastHealthValue = newHP; 
             Player::setHealth(newHP);
             healthWasSet = true;
         }
@@ -37,7 +36,6 @@ class TestClue : public ::testing::Test {
         }
     };      
         
-// Constructor tests
 TEST_F(TestClue, ConstructorSetsNameAndHint) {
     EXPECT_EQ(clue->getDescription(), "Mystery Note");
     EXPECT_EQ(clue->getHint(), "The treasure is under the oak tree");
@@ -57,16 +55,15 @@ TEST_F(TestClue, UseOutputsHint) {
 }
 
 TEST_F(TestClue, UseWithNullPlayerDoesNotCrash) {
-    // Redirect cout to avoid segmentation fault
+
     std::streambuf* original = std::cout.rdbuf();
     std::cout.rdbuf(nullptr);
     
     EXPECT_NO_THROW(clue->use(nullptr));
     
-    std::cout.rdbuf(original); // Restore
+    std::cout.rdbuf(original);
 }
 
-// Hint access test
 TEST_F(TestClue, GetHintReturnsCorrectString) {
     EXPECT_EQ(clue->getHint(), "The treasure is under the oak tree");
 }
