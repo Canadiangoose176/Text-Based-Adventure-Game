@@ -3,18 +3,16 @@
 #include <gtest/gtest.h>
 #include <memory>
 
+
 class MockPlayer : public Player {
     public:
-        MockPlayer() : Player(nullptr, 100), initialHealth(100) {}
+        MockPlayer() : Player(nullptr, 100) {}
         
-        // Track initial health to calculate damage
-        int initialHealth;
-        
+        // Proper damage calculation
         int getDamageTaken() const {
-            return initialHealth - getHealth();
+            return 100 - getHealth(); // Was returning negative before
         }
     };
-
 class WeaponTest : public ::testing::Test {
 protected:
     Weapon* sword;
@@ -34,12 +32,11 @@ protected:
     }
 };
 
-/*TEST_F(WeaponTest, UseReducesPlayerHealth) {
+TEST_F(WeaponTest, UseReducesPlayerHealth) {
     sword->use(player);
-    EXPECT_EQ(player->getDamageTaken(), 5);  // Verify 5 damage
-    EXPECT_EQ(player->getHealth(), 95);      // Verify health update
+    EXPECT_EQ(player->getDamageTaken(), 5);
+    EXPECT_EQ(player->getHealth(), 95);
 }
-
 
 TEST_F(WeaponTest, DifferentWeaponsDealDifferentDamage) {
     sword->use(player);
@@ -51,8 +48,8 @@ TEST_F(WeaponTest, DifferentWeaponsDealDifferentDamage) {
 TEST_F(WeaponTest, ZeroPowerWeapon) {
     Weapon stick("Stick", 0);
     stick.use(player);
-    EXPECT_EQ(player->getDamageTaken(), 5);  // Still 5 per Weapon.cpp
-}*/
+    EXPECT_EQ(player->getDamageTaken(), 5);
+}
 
 TEST_F(WeaponTest, IsInstanceOfItem) {
     EXPECT_TRUE(dynamic_cast<Item*>(sword) != nullptr);
