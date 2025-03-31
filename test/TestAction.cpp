@@ -9,7 +9,6 @@ class MockPlayer : public Player {
 public:
     MockPlayer() : Player(nullptr, 100), initialHealth(getHealth()) {}
     
-    // Track health changes by comparing current with initial
     int getHealthChanges() const {
         return (initialHealth != getHealth()) ? 1 : 0;
     }
@@ -53,24 +52,29 @@ public:
 };
 
 class ActionTest : public ::testing::Test {
-protected:
-    MockPlayer* player;
-    MockEnvironment* env;
-    TestAction* action;
-    
-    void SetUp() override {
-        player = new MockPlayer();
-        env = new MockEnvironment();
-        action = new TestAction(player);
-    }
-    
-    void TearDown() override {
-        delete player;
-        delete env;
-        delete action;
-    }
-};
+    protected:
+        MockPlayer* player;
+        MockEnvironment* env;
+        
 
+        TestAction* action;
+        
+        void SetUp() override {
+            player = new MockPlayer();
+            env = new MockEnvironment();
+            action = new TestAction(player);
+        }
+        
+        void TearDown() override {
+
+            if (!env->actionAdded) {
+                delete action;
+            }
+            delete env; 
+            delete player;
+        }
+    };
+    
 
 TEST_F(ActionTest, ConstructorSetsDescriptionAndPlayer) {
     EXPECT_EQ(action->getDescription(), "Test Action");
@@ -83,7 +87,6 @@ TEST_F(ActionTest, PerformReducesPlayerHealth) {
     action->perform();
     EXPECT_EQ(player->getHealth(), initialHealth - 10);
 }
-
 
 TEST_F(ActionTest, PerformDoesNothingWithNullPlayer) {
     TestAction nullAction(nullptr);
@@ -103,6 +106,8 @@ TEST_F(ActionTest, EnvironmentManagesActions) {
     env->addAction(action);
     EXPECT_TRUE(env->actionAdded);
     EXPECT_FALSE(env->getActions().empty());
+    
+    action = nullptr;
     
     env->removeAction("Test Action");
     EXPECT_TRUE(env->getActions().empty());
