@@ -8,10 +8,10 @@
 #include <vector>
 
 class Cave : public Environment {
-    private:
+ private:
     Player* player;
 
-    public:
+ public:
     // Constructors
         Cave(std::string description,
             std::string exploreDescription,

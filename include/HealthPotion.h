@@ -5,14 +5,14 @@
 #include <string>
 
 class HealthPotion : public Item {
-    private:
-        int healAmount; // amount of health restored by the potion
-    public:
-        HealthPotion(const std::string& description, int healAmount);
+ private:
+    int healAmount; // amount of health restored by the potion
+ public:
+    HealthPotion(const std::string& description, int healAmount);
 
-        ~HealthPotion() override;
+    ~HealthPotion() override;
 
-        void use(Player* target) override;
+    void use(Player* target) override;
 };
 
 #endif

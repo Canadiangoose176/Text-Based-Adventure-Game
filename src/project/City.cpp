@@ -26,7 +26,8 @@ void City::Exit() {
 }
 
 void City::s1Method(){
-    std::cout << std::endl << "The smog of the city has made you start coughing" << std::endl;
+    std::cout << std::endl << "The smog of the city has "
+    "made you start coughing" << std::endl;
     int seconds = 10;
     while (seconds >= 1) {
         std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -38,6 +39,7 @@ void City::s1Method(){
 }
 
 void City::s2Method(){
-    std::cout << std::endl << "The cities toxic rain starts pouring it burns your skin, you have taken 5 damage." << std::endl;
+    std::cout << std::endl << "The cities toxic rain starts pouring "
+    "it burns your skin, you have taken 5 damage." << std::endl;
     player->setHealth(player->getHealth()-10);
 }

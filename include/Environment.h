@@ -10,7 +10,7 @@
 
 
 class Environment {
-private:
+ private:
     std::string description;
     std::string exploreDescription;
     Item* containedItem;
@@ -18,15 +18,15 @@ private:
     std::vector<Action*> availableActions;
     bool canMoveForward = true; // default true
 
-public:
+ public:
     Environment();
     Environment(std::string description,
                 std::string exploreDescription,
                 Item* item,
                 NPC* npc);
-                
+
     virtual ~Environment();
-    
+
     virtual void Enter() = 0;
     virtual void Exit() = 0;
 
@@ -37,7 +37,7 @@ public:
     const std::vector<Action*>& getActions() const;
     Item* getContainedItem() const { return containedItem; }
     NPC* getContainedNPC() const { return containedNPC; }
-    
+
     //Setters
     void setCanMoveForward(bool canMove) { canMoveForward = canMove; }
     void setContainedItem(Item* item) { containedItem = item; }
@@ -47,7 +47,7 @@ public:
     void addAction(Action* a);
     void removeAction(const std::string& actionName);
     void clearActions();
-    
+
     // UI
     void describe() const;
     void displayAvailableActions() const;

@@ -5,16 +5,15 @@
 #include <string>
 
 class Help : public Action {
-    private:
-        std::string helpMessage; // msg to display when help is requested
+ private:
+    std::string helpMessage; // msg to display when help is requested
 
-    public:
-        Help(Player* p, const std::string& message); // construc
+ public:
+    Help(Player* p, const std::string& message); // construc
 
-        void perform() override;
+    void perform() override;
 
-        bool canPerform() const override;
-
+    bool canPerform() const override;
 };
 
 #endif

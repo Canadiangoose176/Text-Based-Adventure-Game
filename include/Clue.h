@@ -5,11 +5,10 @@
 #include <string>
 
 class Clue : public Item {
-    private:
+ private:
         std::string hint; //hint when clue is used
 
-    public:
-
+ public:
         Clue(const std::string& cluename, const std::string& hint);
         ~Clue() override;
 

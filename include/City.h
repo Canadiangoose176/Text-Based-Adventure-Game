@@ -7,10 +7,9 @@
 #include <vector>
 
 class City : public Environment {
-    private:
+ private:
         Player* player;
-    public:
-    
+ public:
     City(std::string description,
         std::string exploreDescription,
         Player* player);

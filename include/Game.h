@@ -8,26 +8,25 @@
 
 
 #include <vector>
-#include <string> 
+#include <string>
 
 class Game {
-    public:
-        Player* player;
-        std::vector<Environment*> rooms; //linear sequence of rooms
-        int currentRoomIndex;   //tracks position in vector
-        bool isRunning_; 
-        
-        // WORLD INITIALIZATION
-        void initializeWorld();
-        void initializeRoomActions();
-        void cleanupRooms();
-        void cleanupActions();
+ public:
+    Player* player;
+    std::vector<Environment*> rooms; //linear sequence of rooms
+    int currentRoomIndex;   //tracks position in vector
+    bool isRunning_;
 
-    public:
+    // WORLD INITIALIZATION
+    void initializeWorld();
+    void initializeRoomActions();
+    void cleanupRooms();
+    void cleanupActions();
 
+ public:
     Game();
     ~Game();
-    
+
     // Game state control
     void startGame();
     void endGame(bool victory = false);
@@ -43,7 +42,6 @@ class Game {
     Player* getPlayer() const { return player; }
 
     void playGame(); // Main game loop
-
 };
 
 #endif

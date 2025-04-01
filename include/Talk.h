@@ -5,15 +5,15 @@
 #include "NPC.h"
 
 class Talk : public Action {
-    private:
-        NPC* npc; //ptr to NPC to talk to
-    public:
-        Talk(Player* p, NPC* npc);
+ private:
+    NPC* npc; //ptr to NPC to talk to
+ public:
+    Talk(Player* p, NPC* npc);
 
-        ~Talk();
+    ~Talk();
 
-        void perform() override;
-        bool canPerform() const override;
+    void perform() override;
+    bool canPerform() const override;
 };
 
 #endif

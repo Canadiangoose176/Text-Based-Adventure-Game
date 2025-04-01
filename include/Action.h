@@ -5,13 +5,11 @@ class Player; // forward declaration
 #include <string>
 
 class Action {
-    protected:
-    
+ protected:
     std::string description;
     Player* player;
 
-    public:
-    
+ public:
     Action();
     Action(const std::string& desc, Player* p);
     Action(Player* p); // for move.cpp implementation

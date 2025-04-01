@@ -3,19 +3,17 @@
 
 #include "Action.h"
 #include "NPC.h"
+#include <string>
 
 class Fight : public Action {
-    private:
-        NPC* npc; //Ptr to NPC to fight
-    
-    public:
-        Fight(std::string desc, Player* p, NPC* npc); //constructor
+ private:
+    NPC* npc; //Ptr to NPC to fight
 
-        ~Fight();
-
-        void perform() override;
-
-        bool canPerform() const override;
+ public:
+    Fight(std::string desc, Player* p, NPC* npc); //constructor
+    ~Fight();
+    void perform() override;
+    bool canPerform() const override;
 };
 
 #endif

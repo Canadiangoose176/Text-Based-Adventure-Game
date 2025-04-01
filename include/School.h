@@ -8,22 +8,20 @@
 #include <vector>
 
 class School : public Environment {
-    private:
+ private:
     Player* player;
-    public:
-    
+ public:
     School(std::string description,
         std::string exploreDescription,
         Player* player);
-        
-        ~School();
 
-        void Enter() override;
-        void Exit() override;
-        //unique member functions 
-        void s1Method() override;
-        void s2Method() override;
-        
+    ~School();
+
+    void Enter() override;
+    void Exit() override;
+    //unique member functions
+    void s1Method() override;
+    void s2Method() override;
 };
 
 #endif

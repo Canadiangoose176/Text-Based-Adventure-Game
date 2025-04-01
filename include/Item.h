@@ -5,16 +5,16 @@
 class Player;
 
 class Item {
-    protected:
-        std::string description;
+ protected:
+    std::string description;
 
-    public:
-        Item();
-        Item(const std::string& description); //constructor
+ public:
+    Item();
+    Item(const std::string& description); //constructor
 
-        std::string getDescription() const; //getter for description
-        virtual ~Item();
-        virtual void use(Player* target) = 0;
+    std::string getDescription() const; //getter for description
+    virtual ~Item();
+    virtual void use(Player* target) = 0;
 };
 
 #endif

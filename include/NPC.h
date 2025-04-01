@@ -4,15 +4,14 @@
 #include <string>
 #include <vector>
 
-
 class NPC {
-private:
+ private:
     // Private attributes
     std::string description;
     std::string message;
     bool friendly;
     int strength;
-public:
+ public:
     // Constructors
     NPC();
     NPC(std::string description,
@@ -28,7 +27,6 @@ public:
     bool getFriendly() const;
     void setStrength(int s);
     int getStrength() const;
-
 };
 
 #endif

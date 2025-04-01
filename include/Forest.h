@@ -8,22 +8,21 @@
 #include <vector>
 
 class Forest : public Environment {
-    private:
+ private:
     Player* player;
-    public:
-    
+
+ public:
     Forest(std::string description,
         std::string exploreDescription,
         Player* player);
-        
-        ~Forest();
 
-        void Enter() override;
-        void Exit() override;
-        //unique member functions 
-        void s1Method() override;
-        void s2Method() override;
-        
+    ~Forest();
+
+    void Enter() override;
+    void Exit() override;
+    //unique member functions
+    void s1Method() override;
+    void s2Method() override;
 };
 
 #endif

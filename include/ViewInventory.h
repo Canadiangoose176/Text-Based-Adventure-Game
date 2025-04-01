@@ -5,14 +5,13 @@
 #include "Player.h"
 
 class ViewInventory : public Action {
-    public:
+ public:
 
-        ViewInventory(Player* p); //constructor
+    ViewInventory(Player* p); //constructor
 
-        void perform() override;  //perform the action (overrride)
+    void perform() override;  //perform the action (overrride)
 
-        bool canPerform() const override;
-
+    bool canPerform() const override;
 };
 
 #endif

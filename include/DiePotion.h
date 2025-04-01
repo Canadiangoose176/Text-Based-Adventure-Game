@@ -5,13 +5,12 @@
 #include <string>
 
 class DiePotion : public Item {
-    public:
-        DiePotion(const std::string& description); //construct
+ public:
+    DiePotion(const std::string& description); //construct
 
-        ~DiePotion() override;
+    ~DiePotion() override;
 
-        void use(Player* target) override;
-
+    void use(Player* target) override;
 };
 
 #endif
