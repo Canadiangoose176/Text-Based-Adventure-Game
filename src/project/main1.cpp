@@ -8,7 +8,6 @@
 #include "Item.h"
 #include "DiePotion.h"
 
-
 int main() {
     Game game; // create a game object
     game.playGame(); // start the game loop

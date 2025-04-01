@@ -8,7 +8,6 @@
 class DieMockPlayer : public Player {
     public:
         explicit DieMockPlayer() : Player(nullptr, 100) {
-            int dead = 0;
         }
 };
 
@@ -30,5 +29,7 @@ TEST_F(TestDiePotion, TestDieMessage){
     EXPECT_EQ(diepot->getDescription(),"Test msg");
 }
 
-//TEST_F(TestDiePotion, TestDieDeath){   
-//}
+TEST_F(TestDiePotion, TestDieDeath){
+    diepot->use(player);
+    EXPECT_EQ(player->getHealth(), 0);
+}
