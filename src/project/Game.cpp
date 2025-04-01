@@ -175,14 +175,6 @@ void Game::cleanupActions() {
     }
 }
 
-bool Game::moveToNextRoom() {
-    if (currentRoomIndex + 1 < int(rooms.size())) {
-        currentRoomIndex++;
-        return true;
-    }
-    return false;
-}
-
 void Game::playGame(){
     std::cout << "Welcome to the game!" << std::endl;
 
