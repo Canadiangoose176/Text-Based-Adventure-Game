@@ -63,7 +63,7 @@ test: $(GTEST)
 
 .PHONY: memcheck
 memcheck: $(GTEST)
-	valgrind --tool=memcheck --leak-check=yes --error-exitcode=1 ./$(GTEST)
+	valgrind --tool=memcheck --leak-check=full --error-exitcode=1 ./$(GTEST)
 
 .PHONY: coverage
 coverage: clean
