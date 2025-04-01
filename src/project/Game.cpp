@@ -12,7 +12,6 @@
 #include "Interact.h"
 #include "Move.h"
 #include "Talk.h"
-//#include "UseItem.h" -- not necessary. ViewInventory handles this
 #include "ViewInventory.h"
 
 // Concrete classes
