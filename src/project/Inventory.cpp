@@ -22,7 +22,3 @@ bool Inventory::hasItem(Item* item) const {
 const std::vector<Item*>& Inventory::getItems() const { // get list of items (const ref)
     return items;
 }
-
-size_t Inventory::size() const { //get no. of items inventory
-    return items.size();
-}

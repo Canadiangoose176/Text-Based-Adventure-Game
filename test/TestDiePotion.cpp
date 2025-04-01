@@ -8,19 +8,27 @@
 class DieMockPlayer : public Player {
     public:
         explicit DieMockPlayer() : Player(nullptr, 100) {
-            healthWasSet = false;
-            lastHealthValue = 100;
-        }
-        
-        bool healthWasSet;
-        int lastHealthValue;
-        
-        void setHealth(int newHP) override {
-            lastHealthValue = newHP; 
-            Player::setHealth(newHP);
-            healthWasSet = true;
+            int dead = 0;
         }
 };
 
-class TestDiePotion : public ::testing::Test {}
+class TestDiePotion : public ::testing::Test {
+    protected:
+    DiePotion* diepot;
+    DieMockPlayer* player;
 
+    void SetUp() override {
+        player = new DieMockPlayer();
+        diepot = new DiePotion("Test msg");
+    }
+
+    void TearDown() override {
+    }
+};
+
+TEST_F(TestDiePotion, TestDieMessage){
+    EXPECT_EQ(diepot->getDescription(),"Test msg");
+}
+
+//TEST_F(TestDiePotion, TestDieDeath){   
+//}

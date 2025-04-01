@@ -17,7 +17,6 @@ class Inventory {
 
     const std::vector<Item*>& getItems() const;
 
-    size_t size() const; // get the no. of items in inventory
 };
 
 #endif
