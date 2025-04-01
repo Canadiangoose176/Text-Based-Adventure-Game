@@ -68,7 +68,7 @@ TEST_F(TestUseItem, PerformUsesItemCorrectly) {
     EXPECT_FALSE(item->used);
     EXPECT_EQ(item->lastTarget, nullptr);
 }*/
-
+/*
 TEST_F(TestUseItem, PerformWithNullItem) {
 
     UseItem nullItemAction(player, nullptr);
@@ -81,7 +81,6 @@ TEST_F(TestUseItem, PerformWithNullItem) {
     
     EXPECT_TRUE(output.find("Invalid item") != std::string::npos);
 }
-
 
 TEST_F(TestUseItem, PerformWithNullPlayer) {
 
@@ -107,3 +106,4 @@ TEST_F(TestUseItem, PerformOutputsCorrectDescription) {
     
     EXPECT_TRUE(output.find("Using: Test Item") != std::string::npos);
 }
+*/

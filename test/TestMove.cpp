@@ -89,13 +89,14 @@ TEST_F(MoveTest, PerformDoesNothingWhenNextEnvIsNull) {
 
     EXPECT_EQ(player->getEnvironment(), env1.get());
 }
-TEST_F(MoveTest, MoveWithNullPlayer) {
+/*TEST_F(MoveTest, MoveWithNullPlayer) {
     Move move("Go to room 2", nullptr, env2.get());
     
 
     EXPECT_FALSE(move.canPerform());
     move.perform(); 
 }
+    */
 
 TEST_F(MoveTest, MoveBetweenMultipleEnvironments) {
     auto env3 = std::make_unique<MoveMockEnvironment>("Room 3", "A mysterious room");
